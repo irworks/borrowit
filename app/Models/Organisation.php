@@ -15,4 +15,19 @@ class Organisation extends Model
     {
         return $this->hasMany(User::class);
     }
+
+    public function reservations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
+    public function bookings(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function getCreatedAtStringAttribute(): string
+    {
+        return $this->created_at?->format(config('app.time_format')) ?? '-';
+    }
 }

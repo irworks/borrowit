@@ -36,4 +36,5 @@ return [
     'admin-options' => 'Admin Optionen',
     'filter' => 'Filtern',
     'save' => 'Speichern',
+    'delete' => 'Löschen',
 ];

@@ -32,4 +32,9 @@ return [
     'admin-options' => 'Admin options',
     'filter' => 'Filter',
     'save' => 'Save',
+    'delete' => 'Delete',
+    'cancel' => 'Cancel',
+    'confirm-delete' => 'Delete permanently',
+    'error' => 'Error',
+    'alert' => 'Notice',
 ];

@@ -21,6 +21,10 @@
                         </li>
 
                         <li class="nav-item nav-item-admin">
+                            <a class="nav-link" href="{{ route('organisations.index') }}">@lang('organisation.overview')</a>
+                        </li>
+
+                        <li class="nav-item nav-item-admin">
                             <a class="nav-link" href="{{ route('itemStacks.index') }}">@lang('item-stack.overview')</a>
                         </li>
 

@@ -13,7 +13,7 @@ class OrganisationPolicy
 
     public function viewAny(User $user): bool
     {
-        return $user->role >= UserRole::User->value;
+        return $user->role >= UserRole::Admin->value;
     }
 
     public function view(User $user, Organisation $organisation): bool

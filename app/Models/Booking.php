@@ -36,6 +36,11 @@ class Booking extends Model implements Rental
         return $this->belongsTo(User::class);
     }
 
+    public function organisation(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Organisation::class);
+    }
+
     public function manager(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(User::class, 'manager_id');
