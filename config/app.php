@@ -81,7 +81,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'Europe/Berlin'),
     'time_format' => 'd.m.Y H:i',
 
     /*

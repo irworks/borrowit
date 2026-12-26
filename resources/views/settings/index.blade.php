@@ -145,6 +145,10 @@
                     <span>{{ config('qr.url') }}</span>
                 </div>
                 <div class="d-flex justify-content-between align-items-center">
+                    <span>Timezone<br><small>APP_TIMEZONE</small></span>
+                    <span>{{ config('app.timezone') }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
                     <span>Default Locale<br><small>APP_DEFAULT_LOCALE</small></span>
                     <span>{{ config('app.locale') }}</span>
                 </div>
