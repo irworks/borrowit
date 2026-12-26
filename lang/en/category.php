@@ -19,4 +19,6 @@ return [
     'save' => 'Save category',
     'create' => 'New category',
     'all' => 'All categories',
+    'notification-email' => 'E-mail address for reservation requests',
+    'notification-email-description' => 'Optional. If an item of this category is reserved, this address additionally receives the reservation request.',
 ];

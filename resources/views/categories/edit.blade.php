@@ -26,6 +26,12 @@
                 <textarea name="description" class="form-control" id="description" rows="3">{{ old('description') ?? $category->description }}</textarea>
             </div>
 
+            <div class="col-md-6">
+                <label for="notification_email" class="form-label"><i class="bi bi-envelope"></i> @lang('category.notification-email')</label>
+                <input type="email" class="form-control @error('notification_email') is-invalid @enderror" name="notification_email" id="notification_email" value="{{ old('notification_email', $category->notification_email) }}">
+                <div class="form-text">@lang('category.notification-email-description')</div>
+            </div>
+
             <div class="d-flex justify-content-between">
                 <button type="submit" class="btn btn-primary">@lang('category.save')</button>
 

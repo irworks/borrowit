@@ -13,6 +13,7 @@ class Category extends Model
         'name',
         'description',
         'is_organisation_required',
+        'notification_email',
     ];
 
     public function itemStacks(): \Illuminate\Database\Eloquent\Relations\HasMany

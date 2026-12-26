@@ -38,4 +38,10 @@ return [
     'weekday-short-5' => 'Fr',
     'weekday-short-6' => 'Sa',
     'weekday-short-7' => 'So',
+    'notifications' => 'Benachrichtigungen',
+    'notifications-description' => 'Bei jeder neuen Reservierung wird eine Anfrage per E-Mail an diese Adresse(n) geschickt. Pro Kategorie kann zusätzlich eine eigene Adresse hinterlegt werden.',
+    'notification-email' => 'E-Mail Adresse(n) für Reservierungsanfragen',
+    'notification-email-description' => 'Mehrere Adressen können durch Komma getrennt werden. Leer lassen, um keine Anfragen zu verschicken.',
+    'notifications-saved' => 'Die Benachrichtigungseinstellungen wurden gespeichert.',
+    'invalid-email' => ':email ist keine gültige E-Mail Adresse.',
 ];

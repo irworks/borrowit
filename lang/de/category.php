@@ -19,4 +19,6 @@ return [
     'save' => 'Kategorie speichern',
     'create' => 'Neue Kategorie',
     'all' => 'Alle Kategorien',
+    'notification-email' => 'E-Mail Adresse für Reservierungsanfragen',
+    'notification-email-description' => 'Optional. Wird ein Gegenstand dieser Kategorie reserviert, erhält zusätzlich diese Adresse die Reservierungsanfrage.',
 ];

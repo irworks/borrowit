@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\NotificationSettingsRequest;
 use App\Http\Requests\OpeningHoursRequest;
 use App\Http\Requests\StoreRegisterDomainRequest;
 use App\Models\RegisterDomain;
@@ -18,7 +19,17 @@ class AdminSettingsController extends Controller
         return view('settings.index', [
             'domains' => $settingsService->domains(),
             'openingHours' => $openingHoursService->hours(),
+            'notificationEmail' => $settingsService->notificationEmail(),
         ]);
+    }
+
+    public function storeNotifications(NotificationSettingsRequest $request, SettingsService $settingsService)
+    {
+        $this->authorize('viewAny', RegisterDomain::class);
+
+        $settingsService->setNotificationEmail($request->validated()['notification_email'] ?? null);
+
+        return back()->with('success', [__('settings.notifications-saved')]);
     }
 
     public function storeOpeningHours(OpeningHoursRequest $request, OpeningHoursService $openingHoursService)

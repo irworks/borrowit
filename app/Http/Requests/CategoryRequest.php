@@ -12,6 +12,7 @@ class CategoryRequest extends FormRequest
             'name' => ['required', 'string', 'min:1', 'max:194'],
             'description' => ['nullable', 'string'],
             'is_organisation_required' => ['nullable'],
+            'notification_email' => ['nullable', 'email', 'max:254'],
         ];
     }
 

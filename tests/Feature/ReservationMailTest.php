@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Mail\ReservationConfirmationMail;
+use App\Mail\ReservationRequestMail;
+use App\Services\SettingsService;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemStack;
@@ -51,5 +53,35 @@ class ReservationMailTest extends TestCase
         $reservation = $this->user->reservations()->first();
         $html = (new ReservationConfirmationMail($reservation))->render();
         $this->assertStringContainsString('#' . $reservation->id, $html);
+    }
+
+    public function testRequestMailIsSentToAdminsAndCategoryOverride()
+    {
+        Mail::fake();
+        app(SettingsService::class)->setNotificationEmail('admin@example.com, second@example.com');
+        $this->category->update(['notification_email' => 'category@example.com']);
+
+        $this->actingAs($this->user)->post('/reservation')->assertRedirect(route('reservation.done'));
+
+        Mail::assertSent(ReservationRequestMail::class, 3);
+        foreach (['admin@example.com', 'second@example.com', 'category@example.com'] as $email) {
+            Mail::assertSent(ReservationRequestMail::class, fn ($mail) => $mail->hasTo($email));
+        }
+    }
+
+    public function testNoRequestMailWithoutRecipients()
+    {
+        Mail::fake();
+
+        $this->actingAs($this->user)->post('/reservation')->assertRedirect(route('reservation.done'));
+
+        Mail::assertNotSent(ReservationRequestMail::class);
+    }
+
+    public function testRequestMailRenders()
+    {
+        $reservation = $this->user->reservations()->first();
+        $html = (new ReservationRequestMail($reservation))->render();
+        $this->assertStringContainsString($this->user->name, $html);
     }
 }

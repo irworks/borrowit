@@ -27,4 +27,10 @@ return [
     'weekday-short-5' => 'Fri',
     'weekday-short-6' => 'Sat',
     'weekday-short-7' => 'Sun',
+    'notifications' => 'Notifications',
+    'notifications-description' => 'For every new reservation a request is sent by e-mail to these address(es). Additionally, an address can be set per category.',
+    'notification-email' => 'E-mail address(es) for reservation requests',
+    'notification-email-description' => 'Separate multiple addresses with a comma. Leave empty to not send any requests.',
+    'notifications-saved' => 'The notification settings have been saved.',
+    'invalid-email' => ':email is not a valid e-mail address.',
 ];

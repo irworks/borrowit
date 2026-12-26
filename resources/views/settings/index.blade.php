@@ -68,6 +68,22 @@
                 </form>
             </div>
 
+            <div class="bg-white shadow shadow-sm p-4 mb-4">
+                <h4>@lang('settings.notifications')</h4>
+                <p>@lang('settings.notifications-description')</p>
+
+                <form method="post" action="{{ route('admin.settings.notifications') }}">
+                    @csrf
+                    <label for="notification_email" class="form-label">@lang('settings.notification-email')</label>
+                    <input type="text" class="form-control @error('notification_email') is-invalid @enderror" id="notification_email"
+                           name="notification_email" value="{{ old('notification_email', $notificationEmail) }}" placeholder="asta@example.com">
+                    <div class="form-text">@lang('settings.notification-email-description')</div>
+                    <div class="d-flex justify-content-end mt-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> @lang('general.save')</button>
+                    </div>
+                </form>
+            </div>
+
             <div class="bg-white shadow shadow-sm p-4">
                 <h4>@lang('settings.app-information')</h4>
                 <p>@lang('settings.app-information-description')</p>
