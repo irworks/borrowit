@@ -24,4 +24,8 @@ return [
     'description' => 'Beschreibung',
     'save' => 'Speichern',
     'items' => 'Gegenstände',
+    'no-items' => 'Es wurden noch keine Gegenstände angelegt.',
+    'overview-description' => 'Alle Gegenstände, die ausgeliehen werden können. Pro Eintrag können beliebig viele einzelne Exemplare mit eigenem QR Code angelegt werden.',
+    'name-placeholder' => 'Nach Name suchen',
+    'empty-image' => 'Kein Bild vorhanden',
 ];

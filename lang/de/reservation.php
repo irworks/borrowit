@@ -59,4 +59,11 @@ return [
     'status-fulfilled' => 'Abgeholt',
     'submitted-at' => 'Reserviert am',
     'date-filter-description' => 'Zeigt alle Einträge, die an diesem Tag aktiv sind.',
+    'add-item-description' => 'Wähle die gewünschte Anzahl aus und füge den Gegenstand deiner aktuellen Reservierung hinzu. Den Zeitraum legst du anschließend in der Reservierung fest.',
+    'notes' => 'Anmerkungen',
+    'already-fulfilled' => 'Diese Reservierung wurde bereits abgeholt.',
+    'collect-description' => 'Scanne die QR Codes der Gegenstände, die ausgegeben werden. Anschließend wird aus der Reservierung eine Buchung erstellt.',
+    'list-description' => 'Alle abgeschickten Reservierungen. Offene Reservierungen können hier gescannt und ausgegeben oder abgelehnt werden.',
+    'would-be-available' => 'wären im gewählten Zeitraum verfügbar',
+    'failed' => 'Die Reservierung konnte nicht abgeschickt werden. Bitte prüfe die Verfügbarkeit der Gegenstände und den gewählten Zeitraum.',
 ];

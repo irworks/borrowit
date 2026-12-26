@@ -24,4 +24,6 @@ return [
     'roles-1'  => 'User',
     'roles-2'  => 'Manager',
     'roles-3'  => 'Admin',
+    'verify-email' => 'Verify your e-mail address',
+    'roles-all' => 'All',
 ];

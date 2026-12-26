@@ -27,4 +27,8 @@ return [
     'role' => 'Rolle',
     'last-login' => 'Letzter Login',
     'active' => 'Status',
+    'overview-description' => 'Alle registrierten Nutzer*innen. Rolle, Organisation und Status können hier angepasst werden.',
+    'name-placeholder' => 'Nach Name suchen',
+    'email-placeholder' => 'Nach E-Mail suchen',
+    'phone-placeholder' => 'Nach Nummer suchen',
 ];

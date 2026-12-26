@@ -31,4 +31,7 @@ return [
     'status-overdue' => 'Überfällig',
     'status-returned' => 'Zurückgegeben',
     'none-found' => 'Keine Buchungen gefunden',
+    'already-returned' => 'Diese Buchung wurde bereits zurückgegeben.',
+    'return-description' => 'Scanne die QR Codes der zurückgebrachten Gegenstände. Die Buchung wird abgeschlossen, sobald alle Gegenstände zurückgegeben wurden.',
+    'list-description' => 'Ausgeliehene Gegenstände. Bei der Rückgabe werden die Gegenstände hier wieder eingescannt.',
 ];

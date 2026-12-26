@@ -14,4 +14,10 @@ return [
 
     'title' => 'Profil',
     '' => '',
+    'description' => 'Deine Kontaktdaten, Organisation, Sprache und dein Passwort.',
+    'name' => 'Name',
+    'email' => 'E-Mail Adresse',
+    'password' => 'Passwort',
+    'confirm-password' => 'Passwort wiederholen',
+    'phone' => 'Handynummer',
 ];

@@ -20,8 +20,12 @@ return [
     'category' => 'Category',
     'quantity' => 'Number of copies',
     'is-set' => 'Is a set',
-    'edit' => 'Edit item categories',
+    'edit' => 'Edit inventory',
     'description' => 'Description',
     'save' => 'Save',
     'items' => 'Items',
+    'no-items' => 'No items have been created yet.',
+    'overview-description' => 'All items, which can be lent. Any number of individual copies with their own QR code can be created per entry.',
+    'name-placeholder' => 'Search by name',
+    'empty-image' => 'No image available',
 ];

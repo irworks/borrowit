@@ -26,8 +26,8 @@ return [
     'list-itemStacks' => 'Reserved items',
 
     'scanned' => 'Scanned',
-    'active' => 'Activ',
-    'inactive' => 'Inactiv',
+    'active' => 'Active',
+    'inactive' => 'Inactive',
     'none' => 'None',
     'admin-options' => 'Admin options',
     'filter' => 'Filter',
