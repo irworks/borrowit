@@ -3,6 +3,15 @@ import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
+    css: {
+        preprocessorOptions: {
+            scss: {
+                // Bootstrap 5.3 still uses deprecated Sass features, which would flood the build output
+                quietDeps: true,
+                silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
+            },
+        },
+    },
     plugins: [
         laravel({
             input: [
