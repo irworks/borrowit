@@ -11,6 +11,7 @@ use App\Models\Reservation;
 use App\Models\ReservationItemStack;
 use App\Services\OpeningHoursService;
 use App\Services\OrganisationService;
+use App\Services\ReservationNotificationService;
 use App\Models\Organisation;
 use App\Http\Requests\UpdateReservationOrganisationRequest;
 use App\Services\ReservationService;
@@ -180,6 +181,8 @@ class ReservationController extends AuthUserController
         if ($success === false) {
             return back()->withErrors([__('reservation.failed')]);
         }
+
+        app(ReservationNotificationService::class)->reservationSubmitted($reservation->fresh());
 
         return redirect(route('reservation.done'));
     }
