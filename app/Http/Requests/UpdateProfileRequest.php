@@ -11,7 +11,8 @@ class UpdateProfileRequest extends FormRequest
         return [
             'phone' => ['required', 'string'],
             'organisation_id' => ['required', 'numeric'],
-            'new-password' => ['nullable', 'string', 'min:8', 'confirmed']
+            'new-password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'locale' => ['nullable', 'string', \Illuminate\Validation\Rule::in(array_keys(config('app.available_locales')))],
         ];
     }
 

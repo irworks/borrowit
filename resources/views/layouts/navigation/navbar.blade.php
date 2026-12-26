@@ -51,6 +51,24 @@
 
             <!-- Right Side Of Navbar -->
             <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown">
+                    <a id="localeDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-haspopup="true" aria-expanded="false" title="@lang('general.language')">
+                        <i class="bi bi-translate"></i> {{ strtoupper(app()->getLocale()) }}
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="localeDropdown">
+                        @foreach(config('app.available_locales') as $localeKey => $localeName)
+                            <form method="post" action="{{ route('locale.update') }}">
+                                @csrf
+                                <button type="submit" name="locale" value="{{ $localeKey }}"
+                                        class="dropdown-item @if(app()->getLocale() === $localeKey) active @endif">
+                                    {{ $localeName }}
+                                </button>
+                            </form>
+                        @endforeach
+                    </div>
+                </li>
+
                 <!-- Authentication Links -->
                 @guest
                     @if (Route::has('login'))

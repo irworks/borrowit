@@ -37,4 +37,5 @@ return [
     'confirm-delete' => 'Delete permanently',
     'error' => 'Error',
     'alert' => 'Notice',
+    'language' => 'Language',
 ];

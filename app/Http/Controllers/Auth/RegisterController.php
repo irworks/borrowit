@@ -87,6 +87,7 @@ class RegisterController extends Controller
         $user->email = $data['email'];
         $user->password = Hash::make($data['password']);
         $user->organisation_id = $data['organisation_id'] ?? null;
+        $user->locale = app()->getLocale();
         $user->save();
 
         return $user;

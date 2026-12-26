@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements MustVerifyEmail, HasLocalePreference
 {
     use HasApiTokens, HasFactory, HasFilters, Notifiable;
 
@@ -45,6 +46,14 @@ class User extends Authenticatable implements MustVerifyEmail
         'last_login_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * Used by Laravel to send mails and notifications in the language of the user.
+     */
+    public function preferredLocale(): ?string
+    {
+        return $this->locale ?: null;
+    }
 
     public function reservations(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

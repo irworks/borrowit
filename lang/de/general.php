@@ -37,4 +37,5 @@ return [
     'filter' => 'Filtern',
     'save' => 'Speichern',
     'delete' => 'Löschen',
+    'language' => 'Sprache',
 ];

@@ -111,6 +111,14 @@ return [
     'fallback_locale' => 'en',
 
     /*
+    | Locales, which can be selected by users in the UI.
+    */
+    'available_locales' => [
+        'de' => 'Deutsch',
+        'en' => 'English',
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | Faker Locale
     |--------------------------------------------------------------------------

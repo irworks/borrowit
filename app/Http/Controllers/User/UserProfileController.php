@@ -18,7 +18,13 @@ class UserProfileController extends AuthUserController
     public function update(UpdateProfileRequest $request, UserService $userService)
     {
         $data = $request->validated();
-        $userService->update(auth()->user(), $data['phone'], $data['organisation_id'], $data['new-password']);
+        $userService->update(auth()->user(), $data['phone'], $data['organisation_id'], $data['new-password'] ?? null);
+
+        if (!empty($data['locale'])) {
+            auth()->user()->forceFill(['locale' => $data['locale']])->save();
+
+            return back()->withCookie(cookie()->forever(\App\Http\Middleware\SetLocaleMiddleware::COOKIE_NAME, $data['locale']));
+        }
 
         return back();
     }

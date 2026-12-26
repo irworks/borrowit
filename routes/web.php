@@ -19,6 +19,8 @@ Route::get('/', function () {
 
 Auth::routes(['register' => config('auth.registration.enabled'), 'verify' => true]);
 
+Route::post('/locale', [App\Http\Controllers\LocaleController::class, 'update'])->name('locale.update');
+
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::resource('/categories', App\Http\Controllers\CategoryController::class);
 Route::patch('/organisations/{organisation}/lock', [App\Http\Controllers\Manager\OrganisationController::class, 'toggleLock'])->name('organisations.lock');

@@ -25,7 +25,14 @@
                 </select>
             </div>
 
-            <div class="col-md-6"></div>
+            <div class="col-md-6">
+                <label for="locale" class="form-label"><i class="bi bi-translate"></i> @lang('general.language')</label>
+                <select class="form-select" id="locale" name="locale">
+                    @foreach(config('app.available_locales') as $localeKey => $localeName)
+                        <option value="{{ $localeKey }}" @if(($user->locale ?? app()->getLocale()) === $localeKey) selected @endif>{{ $localeName }}</option>
+                    @endforeach
+                </select>
+            </div>
 
             <div class="col-12">
                 <hr>
