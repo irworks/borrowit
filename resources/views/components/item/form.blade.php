@@ -4,7 +4,7 @@
         {{ $item->id ?? '' }}
 
         <form method="post" id="item-{{ $item->id ?? 0 }}"
-              action="@if(empty($item)) {{ route('items.store', ['itemStack' => $itemStack]) }} @else {{ route('items.update', ['itemStack' => $itemStack, 'item' => $item]) }} }} @endif"
+              action="{{ empty($item) ? route('items.store', ['itemStack' => $itemStack]) : route('items.update', ['itemStack' => $itemStack, 'item' => $item]) }}"
         >
             @csrf
             @if(!empty($item))
@@ -17,13 +17,27 @@
                value="{{ $itemStack->id ?? '' }}">
 
         <label class="visually-hidden" for="name">@lang('item.name')</label>
-        <input class="form-control" type="text" id="name" name="name" form="item-{{ $item->id ?? 0 }}"
-                value="{{ $item->name ?? '' }}" placeholder="@lang('item.name')" required>
+        <div class="d-flex gap-2">
+            <input class="form-control" type="text" id="name" name="name" form="item-{{ $item->id ?? 0 }}"
+                    value="{{ $item->name ?? '' }}" placeholder="@lang('item.name')" @if(!empty($item)) required @endif>
+
+            @if(empty($item))
+                <div class="input-group" style="max-width: 11rem" title="@lang('item.quantity-description')">
+                    <span class="input-group-text">×</span>
+                    <input class="form-control" type="number" min="1" max="500" name="quantity" value="1"
+                           form="item-0" aria-label="@lang('item.quantity')">
+                    <span class="input-group-text">@lang('general.pieces')</span>
+                </div>
+            @endif
+        </div>
+        @if(empty($item))
+            <div class="form-text">@lang('item.quantity-description')</div>
+        @endif
     </td>
     <td>
         <div class="form-check">
-            <input class="form-check-input" type="checkbox" value="true" id="is_intact" name="is_intact" @if($item->is_intact ?? false) checked @endif form="item-{{ $item->id ?? 0 }}">
-            <label class="form-check-label" for="is_intact">
+            <input class="form-check-input" type="checkbox" value="true" id="is_intact-{{ $item->id ?? 0 }}" name="is_intact" @if($item->is_intact ?? empty($item)) checked @endif form="item-{{ $item->id ?? 0 }}">
+            <label class="form-check-label" for="is_intact-{{ $item->id ?? 0 }}">
                 @lang('item.is-intact')
             </label>
         </div>

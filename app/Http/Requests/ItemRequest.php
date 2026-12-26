@@ -13,6 +13,7 @@ class ItemRequest extends FormRequest
             'notes' => ['nullable'],
             'item_stack_id' => ['required', 'integer'],
             'is_intact' => ['nullable'],
+            'quantity' => ['nullable', 'integer', 'min:1', 'max:500'],
         ];
     }
 

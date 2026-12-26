@@ -78,26 +78,26 @@
         <hr>
 
         <div>
-            @if($itemStack->items()->count() <= 0)
-                <h4 class="p-3text-center">@lang('item-stack.no-items')</h4>
-            @else
-                <h4 class="p-3">@lang('item-stack.items')</h4>
-                <table class="table align-middle">
-                    <thead class="table-dark text-uppercase">
-                    <th>#</th>
-                    <th>@lang('item.name')</th>
-                    <th>@lang('item.is-intact')</th>
-                    <th>@lang('general.created-at')</th>
-                    <th>@lang('general.action')</th>
-                    </thead>
+            <h4 class="p-3">@lang('item-stack.items')</h4>
+            <table class="table align-middle">
+                <thead class="table-dark text-uppercase">
+                <th>#</th>
+                <th>@lang('item.name')</th>
+                <th>@lang('item.is-intact')</th>
+                <th>@lang('general.created-at')</th>
+                <th>@lang('general.action')</th>
+                </thead>
 
-                    <tbody>
-                    <x-item.form :item-stack="$itemStack"></x-item.form>
-                    @foreach($itemStack->items as $item)
-                        <x-item.form :item="$item" :item-stack="$itemStack"></x-item.form>
-                    @endforeach
-                    </tbody>
-                </table>
+                <tbody>
+                <x-item.form :item-stack="$itemStack"></x-item.form>
+                @foreach($itemStack->items as $item)
+                    <x-item.form :item="$item" :item-stack="$itemStack"></x-item.form>
+                @endforeach
+                </tbody>
+            </table>
+
+            @if($itemStack->items()->count() <= 0)
+                <p class="p-3 text-center text-muted">@lang('item-stack.no-items')</p>
             @endif
         </div>
     </div>

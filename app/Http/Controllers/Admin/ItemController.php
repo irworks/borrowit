@@ -14,11 +14,34 @@ class ItemController extends Controller
     {
         $this->authorize('create', Item::class);
         $data = $request->validated();
-        $data['is_intact'] = $request->has('is_intact');
+        $quantity = (int) ($data['quantity'] ?? 1);
+        $isIntact = $request->has('is_intact');
 
-        $itemStack->items()->create($data);
+        if ($quantity <= 1) {
+            $itemStack->items()->create([
+                'name' => $data['name'] ?? null,
+                'notes' => $data['notes'] ?? null,
+                'is_intact' => $isIntact,
+            ]);
 
-        return back();
+            return back()->with('success', [__('item.created')]);
+        }
+
+        // create multiple items at once, numbered consecutively, e.g. "Beamer 4", "Beamer 5", ...
+        $baseName = trim($data['name'] ?? '') ?: $itemStack->name;
+        $start = $itemStack->items()->count() + 1;
+
+        \DB::transaction(function () use ($itemStack, $quantity, $baseName, $start, $data, $isIntact) {
+            for ($i = 0; $i < $quantity; $i++) {
+                $itemStack->items()->create([
+                    'name' => $baseName . ' ' . ($start + $i),
+                    'notes' => $data['notes'] ?? null,
+                    'is_intact' => $isIntact,
+                ]);
+            }
+        });
+
+        return back()->with('success', [__('item.created-multiple', ['count' => $quantity])]);
     }
 
     public function show(ItemStack $itemStack, Item $item)
@@ -48,7 +71,11 @@ class ItemController extends Controller
         $data = $request->validated();
         $data['is_intact'] = $request->has('is_intact');
 
-        $item->update();
+        $item->update([
+            'name' => $data['name'] ?? $item->name,
+            'notes' => $data['notes'] ?? $item->notes,
+            'is_intact' => $data['is_intact'],
+        ]);
 
         return back();
     }
