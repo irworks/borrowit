@@ -66,6 +66,8 @@ Route::post('/bookings/{booking}/return', [\App\Http\Controllers\Manager\Manager
 Route::get('/profile/bookings', [\App\Http\Controllers\User\UserBookingController::class, 'index'])->name('user.booking.index');
 
 Route::get('/settings', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'index'])->name('admin.settings');
+Route::post('/settings/qr', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'storeQr'])->name('admin.settings.qr');
+Route::get('/settings/qr/preview', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'qrPreview'])->name('admin.settings.qr.preview');
 Route::post('/settings/notifications', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'storeNotifications'])->name('admin.settings.notifications');
 Route::post('/settings/opening-hours', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'storeOpeningHours'])->name('admin.settings.opening-hours');
 Route::patch('/settings/domains/{domain}', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'updateDomain'])->name('admin.settings.domain');

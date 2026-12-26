@@ -9,10 +9,14 @@ use App\Http\Requests\StoreRegisterDomainRequest;
 use App\Models\RegisterDomain;
 use App\Services\OpeningHoursService;
 use App\Services\SettingsService;
+use App\Services\QR\QRCodeService;
+use App\Http\Requests\QRSettingsRequest;
+use chillerlan\QRCode\Data\QRCodeDataException;
+use chillerlan\QRCode\Output\QRCodeOutputException;
 
 class AdminSettingsController extends Controller
 {
-    public function index(SettingsService $settingsService, OpeningHoursService $openingHoursService)
+    public function index(SettingsService $settingsService, OpeningHoursService $openingHoursService, QRCodeService $qrCodeService)
     {
         $this->authorize('viewAny', RegisterDomain::class);
 
@@ -20,7 +24,45 @@ class AdminSettingsController extends Controller
             'domains' => $settingsService->domains(),
             'openingHours' => $openingHoursService->hours(),
             'notificationEmail' => $settingsService->notificationEmail(),
+            'qr' => [
+                'showLogo' => $qrCodeService->showLogo(),
+                'showSubtitle' => $qrCodeService->showSubtitle(),
+                'hasCustomLogo' => $qrCodeService->hasCustomLogo(),
+            ],
         ]);
+    }
+
+    public function storeQr(QRSettingsRequest $request, QRCodeService $qrCodeService)
+    {
+        $this->authorize('viewAny', RegisterDomain::class);
+
+        if ($request->hasFile('logo')) {
+            $qrCodeService->storeLogo($request->file('logo'));
+        } elseif ($request->boolean('reset_logo')) {
+            $qrCodeService->removeLogo();
+        }
+
+        $qrCodeService->saveOptions($request->boolean('show_logo'), $request->boolean('show_subtitle'));
+
+        return back()->with('success', [__('settings.qr-saved')]);
+    }
+
+    /**
+     * Preview of the QR code design with the current settings.
+     */
+    public function qrPreview(QRCodeService $qrCodeService)
+    {
+        $this->authorize('viewAny', RegisterDomain::class);
+
+        try {
+            $out = $qrCodeService->render(config('qr.url') . '/items/0/scan', __('settings.qr-preview-subtitle'));
+        } catch (QRCodeDataException|QRCodeOutputException $e) {
+            abort(500, $e->getMessage());
+        }
+
+        return response()->make($out, 200)
+            ->header('Content-Type', 'image/png')
+            ->header('Cache-Control', 'no-store');
     }
 
     public function storeNotifications(NotificationSettingsRequest $request, SettingsService $settingsService)

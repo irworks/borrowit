@@ -84,6 +84,51 @@
                 </form>
             </div>
 
+            <div class="bg-white shadow shadow-sm p-4 mb-4">
+                <h4>@lang('settings.qr')</h4>
+                <p>@lang('settings.qr-description')</p>
+
+                <div class="row">
+                    <div class="col-12 col-lg-5 text-center mb-3">
+                        <img src="{{ route('admin.settings.qr.preview') }}?v={{ now()->timestamp }}" alt="@lang('settings.qr-preview')"
+                             class="img-fluid border" style="max-height: 220px">
+                        <div class="form-text">@lang('settings.qr-preview')</div>
+                    </div>
+                    <div class="col-12 col-lg-7">
+                        <form method="post" action="{{ route('admin.settings.qr') }}" enctype="multipart/form-data">
+                            @csrf
+                            <div class="mb-2">
+                                <label for="qr-logo" class="form-label">@lang('settings.qr-logo')</label>
+                                <input type="file" class="form-control @error('logo') is-invalid @enderror" id="qr-logo" name="logo"
+                                       accept="image/png,image/jpeg,image/gif,image/webp">
+                                <div class="form-text">@lang('settings.qr-logo-description')</div>
+                            </div>
+
+                            @if($qr['hasCustomLogo'])
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="1" id="qr-reset-logo" name="reset_logo">
+                                    <label class="form-check-label" for="qr-reset-logo">@lang('settings.qr-reset-logo')</label>
+                                </div>
+                            @endif
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="1" id="qr-show-logo" name="show_logo" @if($qr['showLogo']) checked @endif>
+                                <label class="form-check-label" for="qr-show-logo">@lang('settings.qr-show-logo')</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="1" id="qr-show-subtitle" name="show_subtitle" @if($qr['showSubtitle']) checked @endif>
+                                <label class="form-check-label" for="qr-show-subtitle">@lang('settings.qr-show-subtitle')</label>
+                            </div>
+
+                            <div class="d-flex justify-content-end mt-2">
+                                <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> @lang('general.save')</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
             <div class="bg-white shadow shadow-sm p-4">
                 <h4>@lang('settings.app-information')</h4>
                 <p>@lang('settings.app-information-description')</p>

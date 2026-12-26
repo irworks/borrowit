@@ -8,14 +8,9 @@ use App\Models\Item;
 use App\Models\ItemStack;
 use App\Services\CategoryService;
 use App\Services\ItemStackService;
-use App\Services\QR\QRImageWithLogo;
-use chillerlan\QRCode\Common\EccLevel;
-use chillerlan\QRCode\Common\Version;
+use App\Services\QR\QRCodeService;
 use chillerlan\QRCode\Data\QRCodeDataException;
-use chillerlan\QRCode\Data\QRMatrix;
 use chillerlan\QRCode\Output\QRCodeOutputException;
-use chillerlan\QRCode\QRCode;
-use chillerlan\QRCode\QROptions;
 
 class ItemStackController extends Controller
 {
@@ -95,52 +90,19 @@ class ItemStackController extends Controller
         return back();
     }
 
-    public function generateQrCode(ItemStack $itemStack, Item $item)
+    public function generateQrCode(ItemStack $itemStack, Item $item, QRCodeService $qrCodeService)
     {
         $this->authorize('update', $itemStack);
 
-        $options = new QROptions;
-
-        $options->version             = Version::AUTO;
-        $options->outputBase64        = false;
-        $options->scale               = 24;
-        $options->imageTransparent    = false;
-        $options->drawCircularModules = false;
-        $options->circleRadius        = 0.45;
-        $options->keepAsSquare        = [
-            QRMatrix::M_FINDER,
-            QRMatrix::M_FINDER_DOT,
-        ];
-
-        #84b816
-        /*$options->moduleValues = [
-            // finder
-            QRMatrix::M_FINDER_DARK => [132, 184, 22],    // dark (true)
-            QRMatrix::M_FINDER_DOT => [132, 184, 22],    // finder dot, dark (true)
-            QRMatrix::M_FINDER => [255, 255, 255], // light (false)
-        ];*/
-
-        // ecc level H is required for logo space
-        $options->eccLevel            = EccLevel::H;
-        $options->addLogoSpace        = true;
-        $options->logoSpaceWidth      = 13;
-        $options->logoSpaceHeight     = 5;
-
-        $qrcode = new QRCode($options);
-        $qrcode->addByteSegment(
-            config('qr.url') . route('items.scan', ['item' => $item], false)
-        );
-
         try {
-            $qrOutputInterface = new QRImageWithLogo($options, $qrcode->getQRMatrix());
+            $out = $qrCodeService->render(
+                config('qr.url') . route('items.scan', ['item' => $item], false),
+                "{$itemStack->name} ($item->name)"
+            );
         } catch (QRCodeDataException|QRCodeOutputException $e) {
             return back()->withErrors([$e->getMessage()]);
         }
 
-        $subtitle = config('qr.subtitle.show') ? "{$itemStack->name} ($item->name)" : null;
-        $logo = config('qr.logo.show') ? config('qr.logo.path') : null;
-
-        $out = $qrOutputInterface->dump(null, $logo, $subtitle);
         return response()->make($out, 200)->header('Content-Type', 'image/png')
             ->header('Content-Disposition', "attachment; filename=item-{$item->id}.png");
     }

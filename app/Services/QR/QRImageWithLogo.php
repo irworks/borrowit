@@ -16,7 +16,7 @@ class QRImageWithLogo extends QRGdImagePNG
      * @throws QRCodeOutputException
      * @throws \ErrorException
      */
-    public function dump(string $file = null, string $logo = null, string $subtitle = null): string
+    public function dump(?string $file = null, ?string $logo = null, ?string $subtitle = null): string
     {
         // set returnResource to true to skip further processing for now
         $this->options->returnResource = true;
@@ -28,24 +28,30 @@ class QRImageWithLogo extends QRGdImagePNG
         $ql = ($this->matrix->getSize() * $this->options->scale);
 
         if (!empty($logo)) {
-            // of course, you could accept other formats too (such as resource or Imagick)
-            // I'm not checking for the file type either for simplicity reasons (assuming PNG)
             if (!is_file($logo) || !is_readable($logo)) {
                 throw new QRCodeOutputException('invalid logo');
             }
 
-            $im = imagecreatefrompng($logo);
+            // supports PNG, JPEG, GIF and WebP
+            $im = imagecreatefromstring(file_get_contents($logo));
+            if ($im === false) {
+                throw new QRCodeOutputException('invalid logo');
+            }
 
             // get logo image size
             $w = imagesx($im);
             $h = imagesy($im);
 
-            // set new logo size, leave a border of 1 module (no proportional resize/centering)
-            $lw = (($this->options->logoSpaceWidth - 2) * $this->options->scale);
-            $lh = (($this->options->logoSpaceHeight - 2) * $this->options->scale);
+            // available logo space, leave a border of 1 module
+            $maxW = (($this->options->logoSpaceWidth - 2) * $this->options->scale);
+            $maxH = (($this->options->logoSpaceHeight - 2) * $this->options->scale);
 
-            // scale the logo and copy it over. done!
-            imagecopyresampled($this->image, $im, (($ql - $lw) / 2), (($ql - $lh) / 2), 0, 0, $lw, $lh, $w, $h);
+            // scale the logo proportionally into the logo space and center it
+            $ratio = min($maxW / $w, $maxH / $h);
+            $lw = (int) round($w * $ratio);
+            $lh = (int) round($h * $ratio);
+
+            imagecopyresampled($this->image, $im, (int) (($ql - $lw) / 2), (int) (($ql - $lh) / 2), 0, 0, $lw, $lh, $w, $h);
         }
 
         if (!empty($subtitle)) {
@@ -64,7 +70,7 @@ class QRImageWithLogo extends QRGdImagePNG
                 $maxTextWidth = abs($typeSpace[4] - $typeSpace[0]) + 10;
             } while($maxTextWidth > $ql);
 
-            $marginX = ($ql / 2) - ($maxTextWidth / 2);
+            $marginX = (int) round(($ql / 2) - ($maxTextWidth / 2));
             // apply text
             imagettftext($this->image, $fontSize, 0,
                 $marginX, $fontSize + $marginY,
