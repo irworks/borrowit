@@ -70,4 +70,7 @@ return [
     'from-closed' => 'Closed on this day, a pick-up is not possible.',
     'jump-to-next-open-day' => 'Go to the next opening day:',
     'to-closed-day' => 'Closed on :closed, returns are only possible during the opening hours. The end of the booking has therefore been moved to the next opening day: :date.',
+    'valid-until' => 'valid until :date',
+    'closed-days' => 'Closed',
+    'from-closed-day' => 'Closed on this day: :day',
 ];

@@ -13,7 +13,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // one instance per request, so periods and closed days are only loaded once
+        $this->app->scoped(\App\Services\OpeningHoursService::class);
     }
 
     /**

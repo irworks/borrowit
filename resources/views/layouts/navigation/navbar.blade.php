@@ -32,7 +32,7 @@
                     @if(Auth::user()->role >= \App\Models\UserRole::Admin->value)
                         <li class="nav-item nav-item-admin dropdown">
                             <a id="adminDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                               class="nav-link dropdown-toggle @if(request()->routeIs('users.*', 'organisations.*', 'itemStacks.*', 'items.*', 'admin.settings*')) active @endif">
+                               class="nav-link dropdown-toggle @if(request()->routeIs('users.*', 'organisations.*', 'itemStacks.*', 'items.*', 'admin.settings*', 'admin.opening-hours*')) active @endif">
                                 <i class="bi bi-gear"></i> @lang('general.administration')
                             </a>
                             <div class="dropdown-menu" aria-labelledby="adminDropdown">
@@ -46,6 +46,9 @@
                                     <i class="bi bi-box-seam me-1"></i> @lang('item-stack.overview')
                                 </a>
                                 <div class="dropdown-divider"></div>
+                                <a class="dropdown-item @if(request()->routeIs('admin.opening-hours*')) active @endif" href="{{ route('admin.opening-hours') }}">
+                                    <i class="bi bi-clock me-1"></i> @lang('settings.opening-hours')
+                                </a>
                                 <a class="dropdown-item @if(request()->routeIs('admin.settings*')) active @endif" href="{{ route('admin.settings') }}">
                                     <i class="bi bi-sliders me-1"></i> @lang('settings.admin')
                                 </a>

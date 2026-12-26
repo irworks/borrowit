@@ -45,4 +45,6 @@ return [
     'reset' => 'Zurücksetzen',
     'time' => 'Uhrzeit',
     'administration' => 'Verwaltung',
+    'add' => 'Hinzufügen',
+    'optional' => 'optional',
 ];

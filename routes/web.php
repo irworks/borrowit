@@ -70,7 +70,15 @@ Route::get('/settings', [\App\Http\Controllers\Admin\AdminSettingsController::cl
 Route::post('/settings/qr', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'storeQr'])->name('admin.settings.qr');
 Route::get('/settings/qr/preview', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'qrPreview'])->name('admin.settings.qr.preview');
 Route::post('/settings/notifications', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'storeNotifications'])->name('admin.settings.notifications');
-Route::post('/settings/opening-hours', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'storeOpeningHours'])->name('admin.settings.opening-hours');
+Route::get('/settings/opening-hours', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'index'])->name('admin.opening-hours');
+Route::post('/settings/opening-hours', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'storeStandard'])->name('admin.settings.opening-hours');
+Route::get('/settings/opening-hours/periods/create', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'createPeriod'])->name('admin.opening-hours.periods.create');
+Route::post('/settings/opening-hours/periods', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'storePeriod'])->name('admin.opening-hours.periods.store');
+Route::get('/settings/opening-hours/periods/{period}/edit', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'editPeriod'])->name('admin.opening-hours.periods.edit');
+Route::patch('/settings/opening-hours/periods/{period}', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'updatePeriod'])->name('admin.opening-hours.periods.update');
+Route::delete('/settings/opening-hours/periods/{period}', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'destroyPeriod'])->name('admin.opening-hours.periods.destroy');
+Route::post('/settings/opening-hours/closed-days', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'storeClosedDay'])->name('admin.opening-hours.closed-days.store');
+Route::delete('/settings/opening-hours/closed-days/{closedDay}', [\App\Http\Controllers\Admin\OpeningHoursController::class, 'destroyClosedDay'])->name('admin.opening-hours.closed-days.destroy');
 Route::patch('/settings/domains/{domain}', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'updateDomain'])->name('admin.settings.domain');
 Route::delete('/settings/domains/{domain}', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'deleteDomain'])->name('admin.settings.domain');
 Route::post('/settings/domains', [\App\Http\Controllers\Admin\AdminSettingsController::class, 'storeDomain'])->name('admin.settings.domain.store');

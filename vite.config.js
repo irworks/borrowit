@@ -21,6 +21,7 @@ export default defineConfig({
                 'resources/js/reservation-collector.js',
                 'resources/js/booking-returner.js',
                 'resources/js/item-stack-show.js',
+                'resources/js/opening-hours-editor.js',
             ],
             refresh: true,
         }),

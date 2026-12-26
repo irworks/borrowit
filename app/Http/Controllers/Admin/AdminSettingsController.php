@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\NotificationSettingsRequest;
-use App\Http\Requests\OpeningHoursRequest;
 use App\Http\Requests\StoreRegisterDomainRequest;
 use App\Models\RegisterDomain;
 use App\Services\OpeningHoursService;
@@ -22,7 +21,11 @@ class AdminSettingsController extends Controller
 
         return view('settings.index', [
             'domains' => $settingsService->domains(),
-            'openingHours' => $openingHoursService->hours(),
+            'openingHours' => $openingHoursService->overview(),
+            'openingHoursCounts' => [
+                'periods' => \App\Models\OpeningHourPeriod::notEndedBefore(now())->count(),
+                'closedDays' => \App\Models\ClosedDay::whereDate('ends_on', '>=', now()->format('Y-m-d'))->count(),
+            ],
             'notificationEmail' => $settingsService->notificationEmail(),
             'qr' => [
                 'showLogo' => $qrCodeService->showLogo(),
@@ -72,15 +75,6 @@ class AdminSettingsController extends Controller
         $settingsService->setNotificationEmail($request->validated()['notification_email'] ?? null);
 
         return back()->with('success', [__('settings.notifications-saved')]);
-    }
-
-    public function storeOpeningHours(OpeningHoursRequest $request, OpeningHoursService $openingHoursService)
-    {
-        $this->authorize('viewAny', RegisterDomain::class);
-
-        $openingHoursService->save($request->validated()['hours'] ?? []);
-
-        return back()->with('success', [__('settings.opening-hours-saved')]);
     }
 
     public function storeDomain(StoreRegisterDomainRequest $domainRequest, SettingsService $settingsService)

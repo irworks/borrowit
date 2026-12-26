@@ -2,9 +2,16 @@ import {createApp} from 'vue/dist/vue.esm-bundler';
 
 /**
  * Configuration rendered by the server:
- * { configured: bool, hours: {1: {open: '10:00', close: '14:00'}, ...}, weekdays: {1: 'Mo', ...}, slotMinutes: 15 }
+ * {
+ *   configured: bool,
+ *   days: {'2026-12-28': {open: '10:00', close: '14:00', closed: null, period: 'Vorlesungszeit'}, ...},
+ *   weekdays: {1: 'Mo', ...},
+ *   slotMinutes: 15,
+ *   messages: {...}
+ * }
+ * The opening hours per day are calculated by the server (standard hours, periods and closed days).
  */
-const CONFIG = window.RESERVATION_CONFIG ?? {configured: false, hours: {}, weekdays: {}, slotMinutes: 15};
+const CONFIG = window.RESERVATION_CONFIG ?? {configured: false, days: {}, weekdays: {}, slotMinutes: 15, messages: {}};
 const SLOT_MINUTES = CONFIG.slotMinutes ?? 15;
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -29,19 +36,14 @@ const addDays = (dateStr, days) => {
     return formatDate(date);
 };
 
-/** Opening hours of a given day or null, if closed. Without configured opening hours, every day is open all day. */
+/** Opening hours of a given day or null, if closed (or too far in the future). */
 const hoursFor = (dateStr) => {
-    if (!dateStr) {
-        return null;
-    }
-
-    if (!CONFIG.configured) {
-        return {open: '00:00', close: '23:59'};
-    }
-
-    const hours = CONFIG.hours[isoWeekday(dateStr)];
-    return hours && hours.open ? hours : null;
+    const day = dateStr ? CONFIG.days[dateStr] : null;
+    return day && day.open ? day : null;
 };
+
+/** Reason, why a day is closed (e.g. a holiday), if any. */
+const closedReason = (dateStr) => (dateStr && CONFIG.days[dateStr]?.closed) || null;
 
 /** Selectable time slots of a given day. */
 const slotsFor = (dateStr) => {
@@ -60,7 +62,7 @@ const slotsFor = (dateStr) => {
 
 /** The next day (at or after the given one), which is open. */
 const nextOpenDate = (dateStr) => {
-    for (let i = 0; i <= 14; i++) {
+    for (let i = 0; i <= 60; i++) {
         const candidate = addDays(dateStr, i);
         if (hoursFor(candidate) !== null) {
             return candidate;
@@ -75,7 +77,7 @@ const nextFreeSlot = () => {
     const now = new Date();
     const nowTime = fromMinutes(now.getHours() * 60 + now.getMinutes());
 
-    for (let i = 0; i <= 14; i++) {
+    for (let i = 0; i <= 60; i++) {
         const date = addDays(today(), i);
         const slots = slotsFor(date).filter(slot => i > 0 || slot > nowTime);
         if (slots.length > 0) {
@@ -131,6 +133,9 @@ const app = createApp({
     methods: {
         weekdayLabel(dateStr) {
             return dateStr ? (CONFIG.weekdays[isoWeekday(dateStr)] ?? '') : '';
+        },
+        closedReason(dateStr) {
+            return closedReason(dateStr);
         },
         hoursLabel(dateStr) {
             const hours = hoursFor(dateStr);

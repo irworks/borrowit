@@ -8,6 +8,14 @@ class OpeningHoursRequest extends FormRequest
 {
     public function rules(): array
     {
+        return self::weekRules();
+    }
+
+    /**
+     * Validation rules for weekly opening hours (hours[1..7][open|close]).
+     */
+    public static function weekRules(): array
+    {
         $rules = ['hours' => ['nullable', 'array']];
         for ($day = 1; $day <= 7; $day++) {
             $rules["hours.$day.open"] = ['nullable', 'date_format:H:i', "required_with:hours.$day.close"];
@@ -18,6 +26,11 @@ class OpeningHoursRequest extends FormRequest
     }
 
     public function attributes(): array
+    {
+        return self::weekAttributes();
+    }
+
+    public static function weekAttributes(): array
     {
         $attributes = [];
         for ($day = 1; $day <= 7; $day++) {

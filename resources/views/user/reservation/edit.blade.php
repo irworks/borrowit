@@ -11,14 +11,48 @@
     <h1>@lang('reservation.title')</h1>
     <p>@lang('reservation.description')</p>
 
-    @if(!empty($openingHours))
+    @if(!empty($openingHours['current']['lines']) || !empty($openingHours['closed']) || !empty($openingHours['upcoming']))
         <div class="alert alert-info">
-            <i class="bi bi-clock"></i> <b>@lang('reservation.opening-hours')</b>
-            <ul class="mb-0">
-                @foreach($openingHours as $line)
-                    <li>{{ $line }}</li>
+            <div class="row g-3">
+                @if(!empty($openingHours['current']['lines']))
+                    <div class="col-12 col-md-4">
+                        <i class="bi bi-clock"></i> <b>@lang('reservation.opening-hours')</b>
+                        @if($openingHours['current']['name'])
+                            <div class="small">{{ $openingHours['current']['name'] }}, @lang('reservation.valid-until', ['date' => $openingHours['current']['until']])</div>
+                        @endif
+                        <ul class="mb-0">
+                            @foreach($openingHours['current']['lines'] as $line)
+                                <li>{{ $line }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                @foreach($openingHours['upcoming'] as $period)
+                    <div class="col-12 col-md-4">
+                        <i class="bi bi-calendar-range"></i> <b>{{ $period['name'] }}</b>
+                        <div class="small">{{ $period['from'] }} - {{ $period['until'] }}</div>
+                        <ul class="mb-0">
+                            @forelse($period['lines'] as $line)
+                                <li>{{ $line }}</li>
+                            @empty
+                                <li>@lang('settings.closed')</li>
+                            @endforelse
+                        </ul>
+                    </div>
                 @endforeach
-            </ul>
+
+                @if(!empty($openingHours['closed']))
+                    <div class="col-12 col-md-4">
+                        <i class="bi bi-calendar-x"></i> <b>@lang('reservation.closed-days')</b>
+                        <ul class="mb-0">
+                            @foreach($openingHours['closed'] as $closedDay)
+                                <li>{{ $closedDay }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </div>
         </div>
     @endif
 
@@ -54,6 +88,7 @@
                         </div>
                         <div v-else-if="fromClosed" class="text-danger small mt-1">
                             <i class="bi bi-exclamation-circle"></i> @lang('reservation.from-closed')
+                            <span v-if="closedReason(fromDate)">(@{{ closedReason(fromDate) }})</span>
                             <button v-if="nextOpenFromDate" type="button" class="btn btn-link btn-sm p-0 align-baseline" @click="jumpToNextOpenFromDate">
                                 @lang('reservation.jump-to-next-open-day') @{{ formatDisplayDate(nextOpenFromDate) }}
                             </button>

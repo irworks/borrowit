@@ -71,4 +71,7 @@ return [
     'from-closed' => 'An diesem Tag ist geschlossen, eine Abholung ist nicht möglich.',
     'jump-to-next-open-day' => 'Zum nächsten Öffnungstag:',
     'to-closed-day' => 'Am :closed ist geschlossen, Rückgaben sind nur während der Öffnungszeiten möglich. Das Buchungsende wurde deshalb auf den nächsten Öffnungstag verschoben: :date.',
+    'valid-until' => 'gültig bis :date',
+    'closed-days' => 'Geschlossen',
+    'from-closed-day' => 'An diesem Tag ist geschlossen: :day',
 ];

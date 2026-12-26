@@ -39,14 +39,15 @@ class ReservationController extends AuthUserController
         return view('user.reservation.edit', [
             'reservation' => $reservation,
             'items' => $items,
-            'openingHours' => app(OpeningHoursService::class)->formatted(),
+            'openingHours' => app(OpeningHoursService::class)->overview(),
             'reservationConfig' => [
                 'configured' => app(OpeningHoursService::class)->isConfigured(),
-                'hours' => app(OpeningHoursService::class)->hours(),
+                'days' => app(OpeningHoursService::class)->calendar(),
                 'weekdays' => collect(range(1, 7))->mapWithKeys(fn ($day) => [$day => __('settings.weekday-short-' . $day)]),
                 'slotMinutes' => 15,
                 'messages' => [
                     'toClosed' => __('reservation.to-closed-day'),
+                    'closed' => __('settings.closed'),
                 ],
             ],
             'organisations' => app(OrganisationService::class)->selectArrayWithLockState(true),
@@ -96,10 +97,15 @@ class ReservationController extends AuthUserController
             ], 422);
         }
 
+        if ($closedDay = $openingHoursService->closedDayFor($from)) {
+            $message = __('reservation.from-closed-day', ['day' => $closedDay->label()]);
+            return response()->json(['message' => $message, 'errors' => ['from' => [$message]]], 422);
+        }
+
         if (!$openingHoursService->isOpenAt($from)) {
             return response()->json([
-                'message' => __('reservation.from-outside-opening-hours', ['hours' => $openingHoursService->formattedString()]),
-                'errors' => ['from' => [__('reservation.from-outside-opening-hours', ['hours' => $openingHoursService->formattedString()])]],
+                'message' => __('reservation.from-outside-opening-hours', ['hours' => $openingHoursService->formattedString($from)]),
+                'errors' => ['from' => [__('reservation.from-outside-opening-hours', ['hours' => $openingHoursService->formattedString($from)])]],
             ], 422);
         }
 
@@ -108,7 +114,7 @@ class ReservationController extends AuthUserController
         if (!$adjustedTo->equalTo($to)) {
             $notice = __('reservation.to-adjusted', [
                 'date' => $adjustedTo->format('d.m.Y H:i'),
-                'hours' => $openingHoursService->formattedString(),
+                'hours' => $openingHoursService->formattedString($adjustedTo),
             ]);
         }
 
@@ -206,7 +212,7 @@ class ReservationController extends AuthUserController
         }
 
         if (!$openingHoursService->isOpenAt($reservation->from) || !$openingHoursService->isOpenAt($reservation->to)) {
-            return back()->withErrors([__('reservation.outside-opening-hours', ['hours' => $openingHoursService->formattedString()])]);
+            return back()->withErrors([__('reservation.outside-opening-hours', ['hours' => $openingHoursService->formattedString($reservation->from)])]);
         }
 
         $success = $this->reservationService->submit($reservation);

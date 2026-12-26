@@ -45,4 +45,6 @@ return [
     'reset' => 'Reset',
     'time' => 'Time',
     'administration' => 'Administration',
+    'add' => 'Add',
+    'optional' => 'optional',
 ];

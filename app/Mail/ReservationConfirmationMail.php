@@ -34,7 +34,7 @@ class ReservationConfirmationMail extends Mailable
             markdown: 'mail.reservations.confirmation',
             with: [
                 'reservation' => $this->reservation,
-                'openingHours' => app(OpeningHoursService::class)->formatted(),
+                'openingHours' => app(OpeningHoursService::class)->formatted($this->reservation->from),
             ],
         );
     }
