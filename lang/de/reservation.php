@@ -51,4 +51,5 @@ return [
     'outside-opening-hours' => 'Abholung und Rückgabe müssen innerhalb der Öffnungszeiten liegen (:hours).',
     'organisation-description' => 'Für welche Organisation wird diese Reservierung getätigt? Voreingestellt ist die Organisation aus deinem Profil.',
     'organisation-required' => 'Für mindestens einen Gegenstand dieser Reservierung muss eine Organisation angegeben werden.',
+    'add-more-items' => 'Weitere Gegenstände hinzufügen',
 ];

@@ -95,7 +95,10 @@
                     </ul>
                 </div>
 
-                <div class="mt-2 d-flex justify-content-end">
+                <div class="mt-2 d-flex justify-content-end gap-2">
+                    <a href="{{ route('categories.index') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-circle"></i> @lang('reservation.add-more-items')
+                    </a>
                     <button type="submit" class="btn btn-primary" :class="{disabled: !valid || fromError}">
                         @lang('reservation.submit')
                     </button>

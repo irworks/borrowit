@@ -42,4 +42,5 @@ return [
     'outside-opening-hours' => 'Pick-up and return must be within the opening hours (:hours).',
     'organisation-description' => 'Which organisation is this reservation for? The organisation from your profile is preselected.',
     'organisation-required' => 'At least one item of this reservation requires an organisation.',
+    'add-more-items' => 'Add more items',
 ];
