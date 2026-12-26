@@ -22,7 +22,8 @@ Both ways share the same [configuration](#configuration) and [first admin accoun
 
 ### Configuration
 
-All settings are read from the `.env` file. Start from the template:
+All app settings are are defined `.env` file, admin-user facing settings are stored in the `settings` table and controllable from the admin UI. 
+To start from the template copy the example environment file:
 
 ```bash
 cp .env.example .env
@@ -33,7 +34,6 @@ The most important variables:
 | Variable | Description |
 |---|---|
 | `APP_URL` | Public URL of the application, e.g. `https://borrowit.example.com`. Used for links in e-mails. |
-| `APP_KEY` | Encryption key. Generate it once (see below) and never change it afterwards. |
 | `APP_ENV` / `APP_DEBUG` | Use `production` and `false` in production. |
 | `APP_TIMEZONE` | Timezone for opening hours and reservations (default `Europe/Berlin`). |
 | `APP_DEFAULT_LOCALE` | Default UI language, `de` or `en` (default `de`). Users can change it in the UI. |
@@ -46,9 +46,8 @@ The most important variables:
 | `QR_LOGO_SHOW`, `QR_SUBTITLE_SHOW`, `QR_LOGO_PATH` | Default QR code design. Can be overridden in the admin settings. |
 | `TRUSTED_PROXIES` | Comma-separated list of trusted reverse proxies (default `*`). |
 | `PUBLIC_PORT` | Docker only: host port the web server is published on. |
-| `BUILD_VERSION_BRANCH`, `BUILD_VERSION_COMMIT` | Optional, shown as version in the admin settings. |
 
-Opening hours, the e-mail address for reservation requests, allowed registration domains and the QR code logo are configured at runtime in the admin settings (`/settings`).
+Other settings such as the opening hours, the e-mail address for reservation requests, allowed registration domains and the QR code logo are configured at runtime in the admin settings (`/settings`).
 
 ### Docker deployment
 
@@ -258,6 +257,9 @@ php artisan tinker --execute="\$u = new App\Models\User(['name' => 'Admin', 'pho
 Log in with this account, change the password in the profile and configure the application in the admin settings (`/settings`): opening hours, e-mail address for reservation requests, allowed registration domains and QR code design. Further users can be promoted to manager or admin in the user overview (`/users`).
 
 Roles: `1` = user, `2` = manager (handles reservations, bookings and returns), `3` = admin (additionally manages users, organisations, inventory and settings).
+
+## AI Notice
+Since commit `e7850a83b30659059ed99f5e9abd58a0d79e685a` Claude Code has been used to transform the MVP I've built myself into a "1.0 release". I've built this project in my spare time and would never be able to find the time to finally complete it otherwise.
 
 ## License
 
