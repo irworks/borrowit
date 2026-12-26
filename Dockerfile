@@ -41,10 +41,12 @@ ARG GID
 ENV UID=${UID}
 ENV GID=${GID}
 
+# gd (with FreeType for the QR code captions, JPEG/WebP for uploaded logos) and zip (QR code downloads)
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libzip-dev \
+    && apt-get install -y --no-install-recommends libzip-dev libpng-dev libjpeg62-turbo-dev libwebp-dev libfreetype6-dev \
     && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install -j$(nproc) pdo_mysql zip
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install -j$(nproc) pdo_mysql zip gd
 
 WORKDIR /app
 
