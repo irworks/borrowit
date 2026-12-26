@@ -35,4 +35,5 @@ return [
     'none' => 'Keine',
     'admin-options' => 'Admin Optionen',
     'filter' => 'Filtern',
+    'save' => 'Speichern',
 ];

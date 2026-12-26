@@ -105,6 +105,11 @@ class ReservationService
      */
     public function submit(Reservation $reservation): bool
     {
+        $openingHoursService = app(OpeningHoursService::class);
+        if (!$openingHoursService->isOpenAt($reservation->from) || !$openingHoursService->isOpenAt($reservation->to)) {
+            return false;
+        }
+
         $itemsAvailability = $this->checkAvailability($reservation);
         if (!$itemsAvailability['available']) {
             return false;

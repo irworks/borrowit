@@ -3,19 +3,31 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\OpeningHoursRequest;
 use App\Http\Requests\StoreRegisterDomainRequest;
 use App\Models\RegisterDomain;
+use App\Services\OpeningHoursService;
 use App\Services\SettingsService;
 
 class AdminSettingsController extends Controller
 {
-    public function index(SettingsService $settingsService)
+    public function index(SettingsService $settingsService, OpeningHoursService $openingHoursService)
     {
         $this->authorize('viewAny', RegisterDomain::class);
 
         return view('settings.index', [
-            'domains' => $settingsService->domains()
+            'domains' => $settingsService->domains(),
+            'openingHours' => $openingHoursService->hours(),
         ]);
+    }
+
+    public function storeOpeningHours(OpeningHoursRequest $request, OpeningHoursService $openingHoursService)
+    {
+        $this->authorize('viewAny', RegisterDomain::class);
+
+        $openingHoursService->save($request->validated()['hours'] ?? []);
+
+        return back()->with('success', [__('settings.opening-hours-saved')]);
     }
 
     public function storeDomain(StoreRegisterDomainRequest $domainRequest, SettingsService $settingsService)

@@ -31,4 +31,5 @@ return [
     'none' => 'None',
     'admin-options' => 'Admin options',
     'filter' => 'Filter',
+    'save' => 'Save',
 ];

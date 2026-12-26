@@ -8,6 +8,17 @@
     <h1>@lang('reservation.title')</h1>
     <p>@lang('reservation.description')</p>
 
+    @if(!empty($openingHours))
+        <div class="alert alert-info">
+            <i class="bi bi-clock"></i> <b>@lang('reservation.opening-hours')</b>
+            <ul class="mb-0">
+                @foreach($openingHours as $line)
+                    <li>{{ $line }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div id="reservation-app">
         <form method="post" action="{{ route('reservation.submit') }}">
             @csrf
@@ -16,7 +27,12 @@
 
                 <div class="col-12 col-md-5">
                     <label for="from" class="form-label"><i class="bi bi-calendar-event"></i> @lang('reservation.from')</label>
-                    <input type="datetime-local" v-model="from" @change="updateTimes" class="form-control" name="from" id="from">
+                    <input type="datetime-local" v-model="from" @change="updateTimes" class="form-control"
+                           :class="{'is-invalid' : fromError}" name="from" id="from">
+
+                    <div v-if="fromError" class="invalid-feedback">
+                        @{{ fromErrorMessage }}
+                    </div>
 
                     <div class="mt-2">
                         <label for="to" class="form-label"><i class="bi bi-calendar2-event"></i> @lang('reservation.to')
@@ -26,6 +42,10 @@
 
                         <div v-if="error" class="invalid-feedback">
                             @{{ errorMessage }}
+                        </div>
+
+                        <div v-if="notice" class="alert alert-warning mt-2 mb-0 py-2">
+                            <i class="bi bi-info-circle"></i> @{{ notice }}
                         </div>
                     </div>
                 </div>
@@ -66,7 +86,7 @@
                 </div>
 
                 <div class="mt-2 d-flex justify-content-end">
-                    <button type="submit" class="btn btn-primary" :class="{disabled: !valid}">
+                    <button type="submit" class="btn btn-primary" :class="{disabled: !valid || fromError}">
                         @lang('reservation.submit')
                     </button>
                 </div>

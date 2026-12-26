@@ -12,6 +12,9 @@ const app = createApp({
             items: [],
             error: false,
             errorMessage: '',
+            fromError: false,
+            fromErrorMessage: '',
+            notice: null,
         }
     },
     watch: {
@@ -35,14 +38,25 @@ const app = createApp({
             this.loading = true;
             this.error = false;
             this.errorMessage = '';
+            this.fromError = false;
+            this.fromErrorMessage = '';
+            this.notice = null;
 
             axios.patch(`/reservation/interval`, {
                 from: this.from,
                 to: this.to,
-            }).catch(error => {
-                this.error = true;
-                this.errorMessage = error.response.data.message;
             }).then(result => {
+                this.notice = result.data.notice;
+            }).catch(error => {
+                const errors = error.response?.data?.errors ?? {};
+                if (errors.from) {
+                    this.fromError = true;
+                    this.fromErrorMessage = errors.from[0];
+                } else {
+                    this.error = true;
+                    this.errorMessage = error.response?.data?.message;
+                }
+            }).finally(() => {
                 this.loadItems();
             })
         },

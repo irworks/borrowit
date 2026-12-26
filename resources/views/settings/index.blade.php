@@ -32,6 +32,42 @@
         </div>
 
         <div class="col-12 col-md-6">
+            <div class="bg-white shadow shadow-sm p-4 mb-4">
+                <h4>@lang('settings.opening-hours')</h4>
+                <p>@lang('settings.opening-hours-description')</p>
+
+                <form method="post" action="{{ route('admin.settings.opening-hours') }}">
+                    @csrf
+                    <table class="table align-middle">
+                        <thead>
+                            <th>@lang('settings.weekday')</th>
+                            <th>@lang('settings.opens')</th>
+                            <th>@lang('settings.closes')</th>
+                        </thead>
+                        <tbody>
+                        @foreach($openingHours as $day => $hours)
+                            <tr>
+                                <td>@lang('settings.weekday-' . $day)</td>
+                                <td>
+                                    <input type="time" class="form-control @error('hours.' . $day . '.open') is-invalid @enderror"
+                                           name="hours[{{ $day }}][open]" aria-label="@lang('settings.weekday-' . $day) @lang('settings.opens')"
+                                           value="{{ old('hours.' . $day . '.open', $hours['open']) }}">
+                                </td>
+                                <td>
+                                    <input type="time" class="form-control @error('hours.' . $day . '.close') is-invalid @enderror"
+                                           name="hours[{{ $day }}][close]" aria-label="@lang('settings.weekday-' . $day) @lang('settings.closes')"
+                                           value="{{ old('hours.' . $day . '.close', $hours['close']) }}">
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> @lang('general.save')</button>
+                    </div>
+                </form>
+            </div>
+
             <div class="bg-white shadow shadow-sm p-4">
                 <h4>@lang('settings.app-information')</h4>
                 <p>@lang('settings.app-information-description')</p>

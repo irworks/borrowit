@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateReservationRequest;
 use App\Models\ItemStack;
 use App\Models\Reservation;
 use App\Models\ReservationItemStack;
+use App\Services\OpeningHoursService;
 use App\Services\ReservationService;
 use Carbon\Carbon;
 
@@ -33,7 +34,8 @@ class ReservationController extends AuthUserController
 
         return view('user.reservation.edit', [
             'reservation' => $reservation,
-            'items' => $items
+            'items' => $items,
+            'openingHours' => app(OpeningHoursService::class)->formatted(),
         ]);
     }
 
@@ -59,19 +61,45 @@ class ReservationController extends AuthUserController
 
     /**
      * Update the from and to datetimes for the current reservation.
+     * The beginning has to be within the opening hours. If the end is outside
+     * the opening hours, it is moved to the next opening time and a notice is returned.
      * @param UpdateReservationRequest $request
-     * @return true
+     * @param OpeningHoursService $openingHoursService
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function update(UpdateReservationRequest $request)
+    public function update(UpdateReservationRequest $request, OpeningHoursService $openingHoursService)
     {
         $data = $request->validated();
+        $from = Carbon::createFromFormat('Y-m-d\TH:i', $data['from'])->startOfMinute();
+        $to = Carbon::createFromFormat('Y-m-d\TH:i', $data['to'])->startOfMinute();
+
+        if (!$openingHoursService->isOpenAt($from)) {
+            return response()->json([
+                'message' => __('reservation.from-outside-opening-hours', ['hours' => $openingHoursService->formattedString()]),
+                'errors' => ['from' => [__('reservation.from-outside-opening-hours', ['hours' => $openingHoursService->formattedString()])]],
+            ], 422);
+        }
+
+        $notice = null;
+        $adjustedTo = $openingHoursService->adjustReturn($to);
+        if (!$adjustedTo->equalTo($to)) {
+            $notice = __('reservation.to-adjusted', [
+                'date' => $adjustedTo->format('d.m.Y H:i'),
+                'hours' => $openingHoursService->formattedString(),
+            ]);
+        }
+
         $reservation = $this->reservationService->currentReservationForUser($this->user());
         $reservation->update([
-            'from' => Carbon::createFromFormat('Y-m-d\TH:i', $data['from']),
-            'to' => Carbon::createFromFormat('Y-m-d\TH:i', $data['to']),
+            'from' => $from,
+            'to' => $adjustedTo,
         ]);
 
-        return true;
+        return response()->json([
+            'from' => $from->format('Y-m-d\TH:i'),
+            'to' => $adjustedTo->format('Y-m-d\TH:i'),
+            'notice' => $notice,
+        ]);
     }
 
     public function updateItem(UpdateReservationItemRequest $request, ReservationItemStack $itemStack)
@@ -108,9 +136,13 @@ class ReservationController extends AuthUserController
      * Submit the current reservation.
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function submit()
+    public function submit(OpeningHoursService $openingHoursService)
     {
         $reservation = $this->reservationService->currentReservationForUser($this->user());
+        if (!$openingHoursService->isOpenAt($reservation->from) || !$openingHoursService->isOpenAt($reservation->to)) {
+            return back()->withErrors([__('reservation.outside-opening-hours', ['hours' => $openingHoursService->formattedString()])]);
+        }
+
         $success = $this->reservationService->submit($reservation);
         if ($success === false) {
             return back()->withErrors([__('reservation.failed')]);

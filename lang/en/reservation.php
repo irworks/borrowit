@@ -25,7 +25,7 @@ return [
     'list-open' => 'Current reservations',
 
     'title' => 'Current reservations',
-    'description' => 'Alle Gegenstände können nur während der Öffnungszeiten des AStAs ausgeliehen und zurückgebracht werden. Öffnungszeiten: 10-14 Uhr (Vorlesungszeit), 10-13 Uhr (Vorlesungsfreie Zeit).',
+    'description' => 'All items can only be picked up and returned during the opening hours of the AStA.',
     'items' => 'Added items',
     'submit' => 'Reserved items',
 
@@ -35,5 +35,9 @@ return [
     'reserve' => 'Finish current reservation',
 
     'thank-you' => 'Your reservation was successful',
-    'reservation-complete' => 'Vielen Dank. Deine Reservierung war erfolgreich und wurde entgegengenommen.'
+    'reservation-complete' => 'Vielen Dank. Deine Reservierung war erfolgreich und wurde entgegengenommen.',
+    'opening-hours' => 'Opening hours',
+    'from-outside-opening-hours' => 'Items can only be picked up during the opening hours (:hours).',
+    'to-adjusted' => 'Items can only be returned during the opening hours (:hours). The end of the booking has therefore been moved to the next possible time: :date.',
+    'outside-opening-hours' => 'Pick-up and return must be within the opening hours (:hours).',
 ];

@@ -26,7 +26,7 @@ return [
     'cancel' => 'Reservierung ablehnen',
 
     'title' => 'Aktuelle Reservierung',
-    'description' => 'Alle Gegenstände können nur während der Öffnungszeiten des AStAs ausgeliehen und zurückgebracht werden. Öffnungszeiten: 10-14 Uhr (Vorlesungszeit), 10-13 Uhr (Vorlesungsfreie Zeit).',
+    'description' => 'Alle Gegenstände können nur während der Öffnungszeiten des AStAs ausgeliehen und zurückgebracht werden.',
     'items' => 'Hinzugefügte Gegenstände',
     'submit' => 'Gegenstände reservieren',
 
@@ -44,5 +44,9 @@ return [
     'show-only-open' => 'Nur offene anzeigen',
     'retract' => 'Reservierung zurücknehmen',
     'retracted' => 'Reservierung wurde erfolgreich gelöscht.',
-    'retract-description' => 'Wenn die Reservierung zurückgenommen wird, wird diese endgültig aus dem System gelöscht. Im Falle einer nötigen Änderung muss eine neue Reservierung erstellt werden.'
+    'retract-description' => 'Wenn die Reservierung zurückgenommen wird, wird diese endgültig aus dem System gelöscht. Im Falle einer nötigen Änderung muss eine neue Reservierung erstellt werden.',
+    'opening-hours' => 'Öffnungszeiten',
+    'from-outside-opening-hours' => 'Die Abholung ist nur während der Öffnungszeiten möglich (:hours).',
+    'to-adjusted' => 'Rückgaben sind nur während der Öffnungszeiten möglich (:hours). Das Buchungsende wurde deshalb auf den nächstmöglichen Zeitpunkt verschoben: :date.',
+    'outside-opening-hours' => 'Abholung und Rückgabe müssen innerhalb der Öffnungszeiten liegen (:hours).',
 ];
