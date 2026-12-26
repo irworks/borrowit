@@ -41,4 +41,25 @@ class ItemCreationTest extends TestCase
         $this->assertEquals(6, $itemStack->items()->count());
         $this->assertEquals('Ersatzbeamer', $itemStack->items()->orderByDesc('id')->first()->name);
     }
+
+    public function testDownloadAllQrCodesAsZip()
+    {
+        $admin = User::factory()->create(['role' => UserRole::Admin->value]);
+        $category = Category::factory()->create();
+        $itemStack = ItemStack::factory()->create(['category_id' => $category->id, 'name' => 'Beamer']);
+        foreach ([1, 2, 3] as $i) {
+            $itemStack->items()->create(['name' => "Beamer $i", 'is_intact' => true]);
+        }
+
+        $response = $this->actingAs($admin)->get("/itemStacks/{$itemStack->id}/qr")->assertOk();
+        $this->assertEquals('application/zip', $response->headers->get('Content-Type'));
+
+        $zip = new \ZipArchive();
+        $zip->open($response->baseResponse->getFile()->getPathname());
+        $this->assertEquals(3, $zip->numFiles);
+        $this->assertStringStartsWith('item-', $zip->getNameIndex(0));
+        $zip->close();
+
+        $this->actingAs(User::factory()->create())->get("/itemStacks/{$itemStack->id}/qr")->assertForbidden();
+    }
 }

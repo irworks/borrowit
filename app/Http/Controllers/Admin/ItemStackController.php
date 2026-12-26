@@ -105,4 +105,43 @@ class ItemStackController extends Controller
         return response()->make($out, 200)->header('Content-Type', 'image/png')
             ->header('Content-Disposition', "attachment; filename=item-{$item->id}.png");
     }
+
+    /**
+     * Download the QR codes of all items of an item stack as a ZIP archive.
+     */
+    public function downloadQrCodes(ItemStack $itemStack, QRCodeService $qrCodeService)
+    {
+        $this->authorize('update', $itemStack);
+
+        $items = $itemStack->items()->orderBy('id')->get();
+        if ($items->isEmpty()) {
+            return back()->withErrors([__('item-stack.no-items')]);
+        }
+
+        $path = tempnam(sys_get_temp_dir(), 'qr');
+        $zip = new \ZipArchive();
+        if ($zip->open($path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
+            return back()->withErrors([__('item-stack.qr-zip-failed')]);
+        }
+
+        try {
+            foreach ($items as $item) {
+                $png = $qrCodeService->render(
+                    config('qr.url') . route('items.scan', ['item' => $item], false),
+                    "{$itemStack->name} ($item->name)"
+                );
+                $zip->addFromString(sprintf('item-%d-%s.png', $item->id, \Str::slug($item->name ?: $itemStack->name)), $png);
+            }
+        } catch (QRCodeDataException|QRCodeOutputException $e) {
+            $zip->close();
+            @unlink($path);
+            return back()->withErrors([$e->getMessage()]);
+        }
+
+        $zip->close();
+
+        return response()->download($path, 'qr-codes-' . \Str::slug($itemStack->name) . '.zip', [
+            'Content-Type' => 'application/zip',
+        ])->deleteFileAfterSend();
+    }
 }

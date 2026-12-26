@@ -31,4 +31,6 @@ return [
     'is-set-description' => 'Alle verfügbaren Exemplare können nur gemeinsam reserviert werden (z. B. ein Lautsprecher-Set).',
     'set-hint' => 'Nur als komplettes Set buchbar (:count Stück).',
     'set-only' => 'nur als Set',
+    'download-all-qr' => 'Alle QR Codes herunterladen',
+    'qr-zip-failed' => 'Das ZIP-Archiv konnte nicht erstellt werden.',
 ];

@@ -31,4 +31,6 @@ return [
     'is-set-description' => 'All available copies can only be reserved together (e.g. a speaker set).',
     'set-hint' => 'Can only be booked as a complete set (:count pieces).',
     'set-only' => 'set only',
+    'download-all-qr' => 'Download all QR codes',
+    'qr-zip-failed' => 'The ZIP archive could not be created.',
 ];

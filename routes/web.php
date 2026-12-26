@@ -29,6 +29,7 @@ Route::resource('/users', App\Http\Controllers\Admin\UserController::class);
 
 Route::resource('/itemStacks', App\Http\Controllers\Admin\ItemStackController::class);
 Route::resource('/itemStacks/{itemStack}/items', App\Http\Controllers\Admin\ItemController::class);
+Route::get('/itemStacks/{itemStack}/qr', [App\Http\Controllers\Admin\ItemStackController::class, 'downloadQrCodes'])->name('itemStacks.qr');
 Route::get('/itemStacks/{itemStack}/items/{item}/qr', [App\Http\Controllers\Admin\ItemStackController::class, 'generateQrCode'])->name('items.qr');
 
 // user routes

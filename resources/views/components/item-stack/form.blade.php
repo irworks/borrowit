@@ -50,6 +50,9 @@
         </button>
 
         @if(!empty($itemStack))
+            <a href="{{ route('itemStacks.qr', ['itemStack' => $itemStack]) }}" class="btn btn-outline-primary ms-2" title="@lang('item-stack.download-all-qr')">
+                <i class="bi bi-qr-code"></i>
+            </a>
             <a href="{{ route('itemStacks.edit', ['itemStack' => $itemStack]) }}" type="button" class="btn btn-primary ms-2">
                 <i class="bi bi-pencil-square"></i>
             </a>

@@ -41,7 +41,10 @@ ARG GID
 ENV UID=${UID}
 ENV GID=${GID}
 
-RUN docker-php-ext-install -j$(nproc) pdo_mysql
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libzip-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && docker-php-ext-install -j$(nproc) pdo_mysql zip
 
 WORKDIR /app
 

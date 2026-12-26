@@ -81,6 +81,11 @@
         <div>
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3">
                 <h4 class="m-0">@lang('item-stack.items')</h4>
+                @if($itemStack->items()->exists())
+                    <a href="{{ route('itemStacks.qr', ['itemStack' => $itemStack]) }}" class="btn btn-outline-primary">
+                        <i class="bi bi-file-earmark-zip"></i> @lang('item-stack.download-all-qr')
+                    </a>
+                @endif
             </div>
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
