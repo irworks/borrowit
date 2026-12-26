@@ -58,10 +58,11 @@
 
                         <div class="mb-3">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="true" id="is_set" @if($itemStack->is_set) checked @endif form="item-stack-{{ $itemStack->id ?? 0 }}">
+                                <input class="form-check-input" type="checkbox" value="true" id="is_set" name="is_set" @if($itemStack->is_set) checked @endif>
                                 <label class="form-check-label" for="is_set">
                                     @lang('item-stack.is-set')
                                 </label>
+                                <div class="form-text">@lang('item-stack.is-set-description')</div>
                             </div>
                         </div>
                     </div>

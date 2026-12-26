@@ -4,10 +4,12 @@ export default {
         return {
             quantity: 1,
             maxAmount: 1,
+            isSet: false,
 
             lang: {
                 quantityLabel: '',
                 reserve: '',
+                setHint: '',
             }
         }
     },
@@ -21,6 +23,10 @@ export default {
     },
     created() {
         this.maxAmount = ITEM_STACK_MAX_AMOUNT;
+        this.isSet = typeof ITEM_STACK_IS_SET !== 'undefined' && ITEM_STACK_IS_SET;
+        if (this.isSet) {
+            this.quantity = this.maxAmount;
+        }
         this.lang = VUE_LANG;
     }
 };
@@ -28,7 +34,11 @@ export default {
 
 <template>
     <div>
-        <div v-if="maxAmount > 1">
+        <div v-if="isSet">
+            <p class="small"><i class="bi bi-collection"></i> {{ lang.setHint }}</p>
+            <input type="hidden" name="quantity" :value="maxAmount">
+        </div>
+        <div v-else-if="maxAmount > 1">
             <label for="quantity" id="quantity-label" class="form-label">{{ lang.quantityLabel }}</label>
             <div class="input-group mb-3">
                 <button class="btn btn-outline-primary" type="button" @click.prevent="decreaseQuantity()"

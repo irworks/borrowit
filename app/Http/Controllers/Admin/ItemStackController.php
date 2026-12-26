@@ -39,9 +39,7 @@ class ItemStackController extends Controller
     {
         $this->authorize('create', ItemStack::class);
         $data = $request->validated();
-        if ($request->has('is_set')) {
-            $data['is_set'] = true;
-        }
+        $data['is_set'] = $request->boolean('is_set');
 
         $itemStack = ItemStack::create($data);
         $itemStack->items()->create([
@@ -70,6 +68,7 @@ class ItemStackController extends Controller
     {
         $this->authorize('update', $itemStack);
         $data = $request->validated();
+        $data['is_set'] = $request->boolean('is_set');
 
         // check for uploaded image
         if (($image = $request->file('image')) !== null && $image->isValid()) {

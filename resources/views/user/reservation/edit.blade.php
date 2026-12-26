@@ -131,7 +131,8 @@
                                 <div>
                                     <button class="btn" @click.prevent="decreaseQuantity(item)">-</button>
                                     <span class="badge bg-primary rounded-pill">@{{ item.quantity }} @lang('general.pieces')</span>
-                                    <button class="btn border-0" @click.prevent="increaseQuantity(item)" :disabled="item.quantity >= item.total">+</button>
+                                    <button v-if="!item.item.is_set" class="btn border-0" @click.prevent="increaseQuantity(item)" :disabled="item.quantity >= item.total">+</button>
+                                    <div v-else class="text-end"><small class="text-muted"><i class="bi bi-collection"></i> @lang('item-stack.set-only')</small></div>
                                 </div>
                             </li>
                         </div>

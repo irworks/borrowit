@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\BookingItem;
 use App\Models\Item;
+use App\Models\ItemStack;
 use App\Models\Reservation;
 use App\Models\ReservationItemStack;
 use App\Models\User;
@@ -92,6 +93,12 @@ class ReservationService
      */
     public function addItemStack(Reservation $reservation, int $itemStackId, int $quantity): void
     {
+        // sets can only be reserved as a whole
+        $itemStack = ItemStack::find($itemStackId);
+        if ($itemStack?->is_set) {
+            $quantity = $itemStack->intactItems()->count();
+        }
+
         $reservation->reservationItemStacks()->updateOrCreate(
             ['item_stack_id' => $itemStackId],
             ['quantity' => $quantity]

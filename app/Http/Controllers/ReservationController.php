@@ -153,6 +153,13 @@ class ReservationController extends AuthUserController
 
         if ($data['quantity'] <= 0) {
             $itemStack->delete();
+        } elseif ($itemStack->itemStack->is_set) {
+            // sets can only be reserved as a whole: decreasing removes the set
+            if ($data['quantity'] < $itemStack->quantity) {
+                $itemStack->delete();
+            } else {
+                $itemStack->update(['quantity' => $itemStack->itemStack->intactItems()->count()]);
+            }
         } else {
             $itemStack->update(['quantity' => $data['quantity']]);
         }

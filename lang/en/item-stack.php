@@ -28,4 +28,7 @@ return [
     'overview-description' => 'All items, which can be lent. Any number of individual copies with their own QR code can be created per entry.',
     'name-placeholder' => 'Search by name',
     'empty-image' => 'No image available',
+    'is-set-description' => 'All available copies can only be reserved together (e.g. a speaker set).',
+    'set-hint' => 'Can only be booked as a complete set (:count pieces).',
+    'set-only' => 'set only',
 ];

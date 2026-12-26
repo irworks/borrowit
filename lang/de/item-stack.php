@@ -28,4 +28,7 @@ return [
     'overview-description' => 'Alle Gegenstände, die ausgeliehen werden können. Pro Eintrag können beliebig viele einzelne Exemplare mit eigenem QR Code angelegt werden.',
     'name-placeholder' => 'Nach Name suchen',
     'empty-image' => 'Kein Bild vorhanden',
+    'is-set-description' => 'Alle verfügbaren Exemplare können nur gemeinsam reserviert werden (z. B. ein Lautsprecher-Set).',
+    'set-hint' => 'Nur als komplettes Set buchbar (:count Stück).',
+    'set-only' => 'nur als Set',
 ];

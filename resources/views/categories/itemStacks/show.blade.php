@@ -48,7 +48,9 @@
 
                         <script>
                             const ITEM_STACK_MAX_AMOUNT = {{ $itemStack->intactItems()->count() }};
+                            const ITEM_STACK_IS_SET = @json((bool) $itemStack->is_set);
                             const VUE_LANG = {
+                                setHint: @json(__('item-stack.set-hint', ['count' => $itemStack->intactItems()->count()])),
                                 quantityLabel: "{{ __('item-stack.quantity') }}",
                                 reserve: "{{ __('reservation.reserve') }}",
                             };
