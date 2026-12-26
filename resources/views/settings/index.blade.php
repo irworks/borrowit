@@ -98,21 +98,33 @@
                     const day = Number(row.dataset.day);
                     const value = (r, field) => r.querySelector(`[data-field="${field}"]`);
                     const rowOf = (d) => form.querySelector(`tr[data-day="${d}"]`);
+                    // Some browsers (e.g. Firefox) keep the displayed time of a time input, when its value is
+                    // set to an empty string. Replacing the input with an empty copy reliably clears it.
+                    const setValue = (input, newValue) => {
+                        if (newValue) {
+                            input.value = newValue;
+                            return;
+                        }
+                        const empty = input.cloneNode(false);
+                        empty.removeAttribute('value');
+                        empty.value = '';
+                        input.replaceWith(empty);
+                    };
                     const copyTo = (d) => {
                         const target = rowOf(d);
                         if (!target || d === day) {
                             return;
                         }
-                        value(target, 'open').value = value(row, 'open').value;
-                        value(target, 'close').value = value(row, 'close').value;
+                        setValue(value(target, 'open'), value(row, 'open').value);
+                        setValue(value(target, 'close'), value(row, 'close').value);
                         target.classList.add('table-success');
                         setTimeout(() => target.classList.remove('table-success'), 800);
                     };
 
                     switch (button.dataset.copy) {
                         case 'clear':
-                            value(row, 'open').value = '';
-                            value(row, 'close').value = '';
+                            setValue(value(row, 'open'), '');
+                            setValue(value(row, 'close'), '');
                             break;
                         case 'next':
                             copyTo(day + 1);
