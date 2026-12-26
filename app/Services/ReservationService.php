@@ -106,6 +106,10 @@ class ReservationService
      */
     public function submit(Reservation $reservation): bool
     {
+        if (app(OrganisationService::class)->isLocked($reservation->organisation_id)) {
+            return false;
+        }
+
         $openingHoursService = app(OpeningHoursService::class);
         if (!$openingHoursService->isOpenAt($reservation->from) || !$openingHoursService->isOpenAt($reservation->to)) {
             return false;

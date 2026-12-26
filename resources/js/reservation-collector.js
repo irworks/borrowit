@@ -35,7 +35,7 @@ const app = createApp({
                     return;
                 }
 
-                this.errorMessage = 'Failed to create a booking based on the current reservation.';
+                this.errorMessage = result.data.message ?? 'Failed to create a booking based on the current reservation.';
                 this.error = true;
             });
         }

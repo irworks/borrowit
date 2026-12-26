@@ -16,6 +16,7 @@ const app = createApp({
             fromErrorMessage: '',
             notice: null,
             organisationId: '0',
+            organisationLocked: false,
         }
     },
     watch: {
@@ -32,6 +33,7 @@ const app = createApp({
                 this.from = result.data.reservation.from;
                 this.to = result.data.reservation.to;
                 this.organisationId = String(result.data.reservation.organisation_id ?? 0);
+                this.organisationLocked = result.data.reservation.organisation_locked;
 
                 this.loading = false;
             });
@@ -65,6 +67,8 @@ const app = createApp({
         updateOrganisation() {
             axios.patch(`/reservation/organisation`, {
                 organisation_id: this.organisationId,
+            }).then(result => {
+                this.organisationLocked = result.data.locked;
             });
         },
         increaseQuantity(itemMeta) {

@@ -9,7 +9,11 @@ class Organisation extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'is_locked'];
+
+    protected $casts = [
+        'is_locked' => 'boolean',
+    ];
 
     public function users(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

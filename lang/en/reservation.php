@@ -43,4 +43,6 @@ return [
     'organisation-description' => 'Which organisation is this reservation for? The organisation from your profile is preselected.',
     'organisation-required' => 'At least one item of this reservation requires an organisation.',
     'add-more-items' => 'Add more items',
+    'organisation-locked' => 'The selected organisation is currently locked. Reservations for this organisation are not possible. Please contact the AStA or select another organisation.',
+    'organisation-locked-manager' => 'The organisation of this reservation is locked. The items cannot be handed out.',
 ];

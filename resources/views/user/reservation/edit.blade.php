@@ -51,11 +51,13 @@
 
                     <div class="mt-2">
                         <label for="organisation_id" class="form-label"><i class="bi bi-people"></i> @lang('reservation.organisation')</label>
-                        <select class="form-select" id="organisation_id" name="organisation_id" v-model="organisationId" @change="updateOrganisation">
+                        <select class="form-select" id="organisation_id" name="organisation_id" v-model="organisationId" @change="updateOrganisation"
+                                :class="{'is-invalid': organisationLocked}">
                             @foreach($organisations as $id => $organisation)
                                 <option value="{{ $id }}">{{ $organisation }}</option>
                             @endforeach
                         </select>
+                        <div v-if="organisationLocked" class="invalid-feedback">@lang('reservation.organisation-locked')</div>
                         <div class="form-text">@lang('reservation.organisation-description')</div>
                     </div>
                 </div>
@@ -99,7 +101,7 @@
                     <a href="{{ route('categories.index') }}" class="btn btn-outline-primary">
                         <i class="bi bi-plus-circle"></i> @lang('reservation.add-more-items')
                     </a>
-                    <button type="submit" class="btn btn-primary" :class="{disabled: !valid || fromError}">
+                    <button type="submit" class="btn btn-primary" :class="{disabled: !valid || fromError || organisationLocked}">
                         @lang('reservation.submit')
                     </button>
                 </div>

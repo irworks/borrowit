@@ -7,6 +7,7 @@ use App\Http\Requests\StoreBookingRequest;
 use App\Http\Resources\ReservationResource;
 use App\Models\Reservation;
 use App\Services\BookingService;
+use App\Services\OrganisationService;
 use App\Services\ReservationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -71,6 +72,14 @@ class ManagerReservationController extends AuthUserController
     {
         $this->authorize('collect', $reservation);
         $data = $request->validated();
+
+        if (app(OrganisationService::class)->isLocked($reservation->organisation_id)) {
+            if (request()->expectsJson()) {
+                return response()->json(['success' => false, 'message' => __('reservation.organisation-locked-manager')]);
+            }
+
+            return back()->withErrors([__('reservation.organisation-locked-manager')]);
+        }
 
         $success = $bookingService->store($reservation, $data['itemIds']);
 

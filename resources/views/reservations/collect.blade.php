@@ -21,6 +21,11 @@
     @else
         <h1>@lang('reservation.title') #{{ $reservation->id }}</h1>
         <p>@lang('reservation.collect-description')</p>
+        @if($reservation->organisation?->is_locked)
+            <div class="alert alert-danger">
+                <i class="bi bi-lock-fill"></i> @lang('reservation.organisation-locked-manager')
+            </div>
+        @endif
         <div id="reservation-collector-app">
             <item-scan-app
                       :item-stacks="itemStacks"

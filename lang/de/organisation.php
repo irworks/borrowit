@@ -15,4 +15,9 @@ return [
     'deleted' => 'Die Organisation wurde gelöscht.',
     'delete-description' => 'Mitglieder der Organisation werden keiner Organisation mehr zugeordnet. Organisationen mit Reservierungen oder Buchungen können nicht gelöscht werden.',
     'delete-has-rentals' => 'Die Organisation hat bereits Reservierungen oder Buchungen und kann daher nicht gelöscht werden. Sperre sie stattdessen.',
+    'locked' => 'gesperrt',
+    'lock' => 'Organisation sperren',
+    'unlock' => 'Organisation entsperren',
+    'locked-success' => 'Die Organisation :name wurde gesperrt. Reservierungen für diese Organisation sind nicht mehr möglich.',
+    'unlocked-success' => 'Die Organisation :name wurde entsperrt.',
 ];

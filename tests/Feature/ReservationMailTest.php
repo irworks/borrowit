@@ -84,4 +84,20 @@ class ReservationMailTest extends TestCase
         $html = (new ReservationRequestMail($reservation))->render();
         $this->assertStringContainsString($this->user->name, $html);
     }
+
+    public function testLockedOrganisationPreventsSubmit()
+    {
+        Mail::fake();
+        $organisation = \App\Models\Organisation::create(['name' => 'Gesperrt', 'is_locked' => true]);
+
+        $this->actingAs($this->user)->patchJson('/reservation/organisation', ['organisation_id' => $organisation->id])
+            ->assertOk()->assertJsonPath('locked', true);
+
+        $this->actingAs($this->user)->from('/reservation')->post('/reservation')
+            ->assertRedirect('/reservation')
+            ->assertSessionHasErrors();
+
+        $this->assertNull($this->user->reservations()->first()->submitted_at);
+        Mail::assertNothingSent();
+    }
 }

@@ -52,4 +52,6 @@ return [
     'organisation-description' => 'Für welche Organisation wird diese Reservierung getätigt? Voreingestellt ist die Organisation aus deinem Profil.',
     'organisation-required' => 'Für mindestens einen Gegenstand dieser Reservierung muss eine Organisation angegeben werden.',
     'add-more-items' => 'Weitere Gegenstände hinzufügen',
+    'organisation-locked' => 'Die ausgewählte Organisation ist derzeit gesperrt. Reservierungen für diese Organisation sind nicht möglich. Bitte wende dich an den AStA oder wähle eine andere Organisation.',
+    'organisation-locked-manager' => 'Die Organisation dieser Reservierung ist gesperrt. Die Gegenstände können nicht ausgegeben werden.',
 ];

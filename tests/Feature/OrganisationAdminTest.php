@@ -53,4 +53,15 @@ class OrganisationAdminTest extends TestCase
         $this->actingAs($user)->get('/organisations')->assertForbidden();
         $this->actingAs($user)->post('/organisations', ['name' => 'X'])->assertForbidden();
     }
+
+    public function testToggleLock()
+    {
+        $organisation = Organisation::create(['name' => 'Fachschaft']);
+
+        $this->actingAs($this->admin)->patch("/organisations/{$organisation->id}/lock")->assertSessionHasNoErrors();
+        $this->assertTrue($organisation->fresh()->is_locked);
+
+        $this->actingAs($this->admin)->patch("/organisations/{$organisation->id}/lock");
+        $this->assertFalse($organisation->fresh()->is_locked);
+    }
 }

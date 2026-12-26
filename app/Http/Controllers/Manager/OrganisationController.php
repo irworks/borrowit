@@ -43,6 +43,16 @@ class OrganisationController extends Controller
         return redirect(route('organisations.index'))->with('success', [__('organisation.updated')]);
     }
 
+    public function toggleLock(Organisation $organisation)
+    {
+        $this->authorize('update', $organisation);
+
+        $organisation->is_locked = !$organisation->is_locked;
+        $organisation->save();
+
+        return back()->with('success', [__($organisation->is_locked ? 'organisation.locked-success' : 'organisation.unlocked-success', ['name' => $organisation->name])]);
+    }
+
     public function destroy(Organisation $organisation)
     {
         $this->authorize('delete', $organisation);

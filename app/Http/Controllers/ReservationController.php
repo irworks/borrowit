@@ -40,7 +40,7 @@ class ReservationController extends AuthUserController
             'reservation' => $reservation,
             'items' => $items,
             'openingHours' => app(OpeningHoursService::class)->formatted(),
-            'organisations' => app(OrganisationService::class)->selectArray(true),
+            'organisations' => app(OrganisationService::class)->selectArrayWithLockState(true),
         ]);
     }
 
@@ -61,6 +61,7 @@ class ReservationController extends AuthUserController
                 'from' => $reservation->from->format('Y-m-d\TH:i'),
                 'to' => $reservation->to->format('Y-m-d\TH:i'),
                 'organisation_id' => $reservation->organisation_id ?? 0,
+                'organisation_locked' => app(OrganisationService::class)->isLocked($reservation->organisation_id),
             ]
         ]);
     }
@@ -121,7 +122,11 @@ class ReservationController extends AuthUserController
             'organisation_id' => $organisationId > 0 && Organisation::whereKey($organisationId)->exists() ? $organisationId : null,
         ]);
 
-        return response()->json(['organisation_id' => $reservation->organisation_id]);
+        return response()->json([
+            'organisation_id' => $reservation->organisation_id,
+            'locked' => app(OrganisationService::class)->isLocked($reservation->organisation_id),
+            'message' => app(OrganisationService::class)->isLocked($reservation->organisation_id) ? __('reservation.organisation-locked') : null,
+        ]);
     }
 
     public function updateItem(UpdateReservationItemRequest $request, ReservationItemStack $itemStack)
@@ -167,6 +172,10 @@ class ReservationController extends AuthUserController
             $reservation->update([
                 'organisation_id' => $organisationId > 0 && Organisation::whereKey($organisationId)->exists() ? $organisationId : null,
             ]);
+        }
+
+        if (app(OrganisationService::class)->isLocked($reservation->organisation_id)) {
+            return back()->withErrors([__('reservation.organisation-locked')]);
         }
 
         if ($reservation->organisation_id === null && $this->reservationService->requiresOrganisation($reservation)) {
