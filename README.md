@@ -251,10 +251,12 @@ php artisan up
 New accounts are created with the role *user* and need a verified e-mail address. If registration is restricted to certain domains, no domain is allowed yet on a fresh installation. Create the first admin account on the command line instead (Docker: prefix the command with `docker compose exec -u laravel backend`):
 
 ```bash
-php artisan tinker --execute="\$u = new App\Models\User(['name' => 'Admin', 'phone' => '0123456789', 'password' => 'change-me-now']); \$u->email = 'admin@example.org'; \$u->role = 3; \$u->email_verified_at = now(); \$u->save();"
+php artisan create:user --email=admin@example.org --name=Admin --phone=0123456789 --role=3
 ```
 
-Log in with this account, change the password in the profile and configure the application in the admin settings (`/settings`): opening hours, e-mail address for reservation requests, allowed registration domains and QR code design. Further users can be promoted to manager or admin in the user overview (`/users`).
+The command asks for a password; leave it empty to have one generated and printed. Values you leave out are asked for as well, except the role, which defaults to `1`. The e-mail address is marked as verified.
+
+Log in with this account and configure the application in the admin settings (`/settings`): opening hours, e-mail address for reservation requests, allowed registration domains and QR code design. Further users can be promoted to manager or admin in the user overview (`/users`).
 
 Roles: `1` = user, `2` = manager (handles reservations, bookings and returns), `3` = admin (additionally manages users, organisations, inventory and settings).
 
