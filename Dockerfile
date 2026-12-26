@@ -1,7 +1,7 @@
 # ----------------------
 # Composer install step
 # ----------------------
-FROM composer:2.7 AS build
+FROM composer:2.9 AS build
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ RUN composer install \
 # ----------------------
 # npm install step
 # ----------------------
-FROM node:22-alpine AS node
+FROM node:26-alpine AS node
 
 WORKDIR /app
 
@@ -33,7 +33,7 @@ RUN npm run build
 # ----------------------
 # The FPM production container
 # ----------------------
-FROM php:8.3-fpm AS php_fpm
+FROM php:8.5-fpm AS php_fpm
 
 ARG UID
 ARG GID
