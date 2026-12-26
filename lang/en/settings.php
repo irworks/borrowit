@@ -43,4 +43,10 @@ return [
     'qr-show-logo' => 'Show logo in the QR code',
     'qr-show-subtitle' => 'Show item name below the QR code',
     'qr-saved' => 'The QR code settings have been saved.',
+    'copy-to-next-day' => 'Copy to the next day',
+    'copy-to' => 'Copy to …',
+    'copy-to-weekdays' => 'All weekdays (Mon–Fri)',
+    'copy-to-all' => 'All days',
+    'clear-day' => 'Clear day (closed)',
+    'copy-hint' => 'Copied times are only stored after clicking “Save”.',
 ];

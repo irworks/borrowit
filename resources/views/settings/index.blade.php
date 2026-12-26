@@ -22,36 +22,112 @@
                 </div>
                 <div class="card-body">
                     <p class="text-muted small">@lang('settings.opening-hours-description')</p>
-            <form method="post" action="{{ route('admin.settings.opening-hours') }}">
+            <form method="post" action="{{ route('admin.settings.opening-hours') }}" id="opening-hours-form">
                 @csrf
-                <table class="table align-middle">
+                <div class="table-responsive">
+                <table class="table table-sm align-middle">
                     <thead>
                         <th>@lang('settings.weekday')</th>
                         <th>@lang('settings.opens')</th>
                         <th>@lang('settings.closes')</th>
+                        <th class="text-end"><span class="visually-hidden">@lang('general.action')</span></th>
                     </thead>
                     <tbody>
                     @foreach($openingHours as $day => $hours)
-                        <tr>
-                            <td>@lang('settings.weekday-' . $day)</td>
+                        <tr data-day="{{ $day }}">
+                            <td class="text-nowrap">@lang('settings.weekday-' . $day)</td>
                             <td>
-                                <input type="time" class="form-control @error('hours.' . $day . '.open') is-invalid @enderror"
+                                <input type="time" class="form-control form-control-sm @error('hours.' . $day . '.open') is-invalid @enderror" data-field="open"
                                        name="hours[{{ $day }}][open]" aria-label="@lang('settings.weekday-' . $day) @lang('settings.opens')"
                                        value="{{ old('hours.' . $day . '.open', $hours['open']) }}">
                             </td>
                             <td>
-                                <input type="time" class="form-control @error('hours.' . $day . '.close') is-invalid @enderror"
+                                <input type="time" class="form-control form-control-sm @error('hours.' . $day . '.close') is-invalid @enderror" data-field="close"
                                        name="hours[{{ $day }}][close]" aria-label="@lang('settings.weekday-' . $day) @lang('settings.closes')"
                                        value="{{ old('hours.' . $day . '.close', $hours['close']) }}">
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <div class="btn-group btn-group-sm">
+                                    @if($day < 7)
+                                        <button type="button" class="btn btn-outline-primary" data-copy="next"
+                                                title="@lang('settings.copy-to-next-day')" aria-label="@lang('settings.copy-to-next-day')">
+                                            <i class="bi bi-arrow-down"></i>
+                                        </button>
+                                    @endif
+                                    <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                                            title="@lang('settings.copy-to')">
+                                        <i class="bi bi-copy"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><h6 class="dropdown-header">@lang('settings.copy-to')</h6></li>
+                                        <li><button type="button" class="dropdown-item" data-copy="weekdays">@lang('settings.copy-to-weekdays')</button></li>
+                                        <li><button type="button" class="dropdown-item" data-copy="all">@lang('settings.copy-to-all')</button></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        @foreach(range(1, 7) as $target)
+                                            @if($target !== $day)
+                                                <li><button type="button" class="dropdown-item" data-copy="{{ $target }}">@lang('settings.weekday-' . $target)</button></li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                    <button type="button" class="btn btn-outline-danger" data-copy="clear"
+                                            title="@lang('settings.clear-day')" aria-label="@lang('settings.clear-day')">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
                     </tbody>
                 </table>
-                <div class="d-flex justify-content-end">
+                </div>
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                    <small class="text-muted">@lang('settings.copy-hint')</small>
                     <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> @lang('general.save')</button>
                 </div>
             </form>
+            <script>
+                // copy opening hours from one weekday to others (only in the form, saved with the save button)
+                document.getElementById('opening-hours-form').addEventListener('click', (event) => {
+                    const button = event.target.closest('[data-copy]');
+                    if (!button) {
+                        return;
+                    }
+
+                    const form = event.currentTarget;
+                    const row = button.closest('tr[data-day]');
+                    const day = Number(row.dataset.day);
+                    const value = (r, field) => r.querySelector(`[data-field="${field}"]`);
+                    const rowOf = (d) => form.querySelector(`tr[data-day="${d}"]`);
+                    const copyTo = (d) => {
+                        const target = rowOf(d);
+                        if (!target || d === day) {
+                            return;
+                        }
+                        value(target, 'open').value = value(row, 'open').value;
+                        value(target, 'close').value = value(row, 'close').value;
+                        target.classList.add('table-success');
+                        setTimeout(() => target.classList.remove('table-success'), 800);
+                    };
+
+                    switch (button.dataset.copy) {
+                        case 'clear':
+                            value(row, 'open').value = '';
+                            value(row, 'close').value = '';
+                            break;
+                        case 'next':
+                            copyTo(day + 1);
+                            break;
+                        case 'weekdays':
+                            [1, 2, 3, 4, 5].forEach(copyTo);
+                            break;
+                        case 'all':
+                            [1, 2, 3, 4, 5, 6, 7].forEach(copyTo);
+                            break;
+                        default:
+                            copyTo(Number(button.dataset.copy));
+                    }
+                });
+            </script>
                 </div>
             </div>
         </div>

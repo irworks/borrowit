@@ -54,4 +54,10 @@ return [
     'qr-show-logo' => 'Logo im QR Code anzeigen',
     'qr-show-subtitle' => 'Name des Gegenstands unter dem QR Code anzeigen',
     'qr-saved' => 'Die QR Code Einstellungen wurden gespeichert.',
+    'copy-to-next-day' => 'Auf den nächsten Tag übernehmen',
+    'copy-to' => 'Übernehmen für …',
+    'copy-to-weekdays' => 'Alle Werktage (Mo–Fr)',
+    'copy-to-all' => 'Alle Tage',
+    'clear-day' => 'Tag leeren (geschlossen)',
+    'copy-hint' => 'Übernommene Zeiten werden erst mit „Speichern“ gesichert.',
 ];
