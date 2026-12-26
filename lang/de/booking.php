@@ -27,4 +27,8 @@ return [
     'none' => 'Keine Buchungen gefunden',
     'show-only-open' => 'Nur offene anzeigen',
     'fulfilled' => 'Zurückgegeben am :date',
+    'status-open' => 'Ausgeliehen',
+    'status-overdue' => 'Überfällig',
+    'status-returned' => 'Zurückgegeben',
+    'none-found' => 'Keine Buchungen gefunden',
 ];

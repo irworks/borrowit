@@ -45,4 +45,9 @@ return [
     'add-more-items' => 'Add more items',
     'organisation-locked' => 'The selected organisation is currently locked. Reservations for this organisation are not possible. Please contact the AStA or select another organisation.',
     'organisation-locked-manager' => 'The organisation of this reservation is locked. The items cannot be handed out.',
+    'user-placeholder' => 'Name or e-mail',
+    'status-open' => 'Open',
+    'status-fulfilled' => 'Picked up',
+    'submitted-at' => 'Reserved at',
+    'date-filter-description' => 'Shows all entries, which are active on this day.',
 ];

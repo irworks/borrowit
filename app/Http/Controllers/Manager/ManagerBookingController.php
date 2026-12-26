@@ -34,7 +34,17 @@ class ManagerBookingController extends AuthUserController
     {
         $this->authorize('viewAny', Booking::class);
 
-        return view('bookings.index', ['bookings' => $this->bookingService->index()->paginate()]);
+        $bookings = Booking::query()
+            ->with(['user', 'organisation'])
+            ->filter(request()->only(['user', 'organisation', 'status', 'date']))
+            ->sort(request('sort'), request('direction'))
+            ->paginate()
+            ->withQueryString();
+
+        return view('bookings.index', [
+            'bookings' => $bookings,
+            'organisations' => app(\App\Services\OrganisationService::class)->selectArray(false),
+        ]);
     }
 
     /**
@@ -84,6 +94,6 @@ class ManagerBookingController extends AuthUserController
             ]);
         }
 
-        return redirect(route('bookings.index'));
+        return redirect(route('booking.index'));
     }
 }

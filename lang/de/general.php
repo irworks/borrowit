@@ -38,4 +38,9 @@ return [
     'save' => 'Speichern',
     'delete' => 'Löschen',
     'language' => 'Sprache',
+    'sort' => 'Sortieren',
+    'all' => 'Alle',
+    'status' => 'Status',
+    'date' => 'Datum',
+    'reset' => 'Zurücksetzen',
 ];

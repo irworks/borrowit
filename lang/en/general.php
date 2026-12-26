@@ -38,4 +38,9 @@ return [
     'error' => 'Error',
     'alert' => 'Notice',
     'language' => 'Language',
+    'sort' => 'Sort',
+    'all' => 'All',
+    'status' => 'Status',
+    'date' => 'Date',
+    'reset' => 'Reset',
 ];

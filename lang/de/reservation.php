@@ -54,4 +54,9 @@ return [
     'add-more-items' => 'Weitere Gegenstände hinzufügen',
     'organisation-locked' => 'Die ausgewählte Organisation ist derzeit gesperrt. Reservierungen für diese Organisation sind nicht möglich. Bitte wende dich an den AStA oder wähle eine andere Organisation.',
     'organisation-locked-manager' => 'Die Organisation dieser Reservierung ist gesperrt. Die Gegenstände können nicht ausgegeben werden.',
+    'user-placeholder' => 'Name oder E-Mail',
+    'status-open' => 'Offen',
+    'status-fulfilled' => 'Abgeholt',
+    'submitted-at' => 'Reserviert am',
+    'date-filter-description' => 'Zeigt alle Einträge, die an diesem Tag aktiv sind.',
 ];

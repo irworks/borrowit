@@ -29,7 +29,17 @@ class ManagerReservationController extends AuthUserController
     {
         $this->authorize('viewAny', Reservation::class);
 
-        return view('reservations.index', ['reservations' => $this->reservationService->index()->paginate()]);
+        $reservations = Reservation::whereNotNull('submitted_at')
+            ->with(['user', 'organisation'])
+            ->filter(request()->only(['user', 'organisation', 'status', 'date']))
+            ->sort(request('sort'), request('direction'))
+            ->paginate()
+            ->withQueryString();
+
+        return view('reservations.index', [
+            'reservations' => $reservations,
+            'organisations' => app(\App\Services\OrganisationService::class)->selectArray(false),
+        ]);
     }
 
     /**

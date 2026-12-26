@@ -20,4 +20,8 @@ return [
     'list' => 'Bookings',
     'list-open' => 'Current bookings',
     'none' => 'No open bookings',
+    'status-open' => 'Lent',
+    'status-overdue' => 'Overdue',
+    'status-returned' => 'Returned',
+    'none-found' => 'No bookings found',
 ];
