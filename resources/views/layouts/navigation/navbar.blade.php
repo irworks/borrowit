@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md navbar-light bg-primary shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light bg-primary shadow-sm">
     <div class="container">
         <a class="navbar-brand" href="{{ url('/') }}">
             <img src="{{ config('app.logo') }}" alt="{{ config('app.name') }} Logo">
@@ -9,41 +9,47 @@
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <!-- Left Side Of Navbar -->
-            <ul class="navbar-nav ms-2 me-auto">
+            <ul class="navbar-nav ms-lg-2 me-auto">
                 @auth
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.index') }}">@lang('category.overview')</a>
+                        <a class="nav-link @if(request()->routeIs('categories.*', 'itemStack.show')) active @endif" href="{{ route('categories.index') }}">@lang('category.overview')</a>
                     </li>
-
-                    @if(Auth::user()->role >= \App\Models\UserRole::Admin->value)
-                        <li class="nav-item nav-item-admin">
-                            <a class="nav-link" href="{{ route('users.index') }}">@lang('user.overview')</a>
-                        </li>
-
-                        <li class="nav-item nav-item-admin">
-                            <a class="nav-link" href="{{ route('organisations.index') }}">@lang('organisation.overview')</a>
-                        </li>
-
-                        <li class="nav-item nav-item-admin">
-                            <a class="nav-link" href="{{ route('itemStacks.index') }}">@lang('item-stack.overview')</a>
-                        </li>
-
-                        <li class="nav-item nav-item-admin">
-                            <a class="nav-link" href="{{ route('admin.settings') }}">@lang('settings.admin')</a>
-                        </li>
-                    @endif
 
                     @if(Auth::user()->role >= \App\Models\UserRole::Manager->value)
                         <li class="nav-item nav-item-admin">
-                            <a class="nav-link" href="{{ route('admin.dashboard') }}">@lang('dashboard.title')</a>
+                            <a class="nav-link @if(request()->routeIs('admin.dashboard')) active @endif" href="{{ route('admin.dashboard') }}">@lang('dashboard.title')</a>
                         </li>
 
                         <li class="nav-item nav-item-admin">
-                            <a class="nav-link" href="{{ route('reservations.index') }}">@lang('reservation.overview')</a>
+                            <a class="nav-link @if(request()->routeIs('reservations.*')) active @endif" href="{{ route('reservations.index') }}">@lang('reservation.overview')</a>
                         </li>
 
                         <li class="nav-item nav-item-admin">
-                            <a class="nav-link" href="{{ route('booking.index') }}">@lang('booking.overview')</a>
+                            <a class="nav-link @if(request()->routeIs('booking.*')) active @endif" href="{{ route('booking.index') }}">@lang('booking.overview')</a>
+                        </li>
+                    @endif
+
+                    @if(Auth::user()->role >= \App\Models\UserRole::Admin->value)
+                        <li class="nav-item nav-item-admin dropdown">
+                            <a id="adminDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                               class="nav-link dropdown-toggle @if(request()->routeIs('users.*', 'organisations.*', 'itemStacks.*', 'items.*', 'admin.settings*')) active @endif">
+                                <i class="bi bi-gear"></i> @lang('general.administration')
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <a class="dropdown-item @if(request()->routeIs('users.*')) active @endif" href="{{ route('users.index') }}">
+                                    <i class="bi bi-people me-1"></i> @lang('user.overview')
+                                </a>
+                                <a class="dropdown-item @if(request()->routeIs('organisations.*')) active @endif" href="{{ route('organisations.index') }}">
+                                    <i class="bi bi-diagram-3 me-1"></i> @lang('organisation.overview')
+                                </a>
+                                <a class="dropdown-item @if(request()->routeIs('itemStacks.*', 'items.*')) active @endif" href="{{ route('itemStacks.index') }}">
+                                    <i class="bi bi-box-seam me-1"></i> @lang('item-stack.overview')
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item @if(request()->routeIs('admin.settings*')) active @endif" href="{{ route('admin.settings') }}">
+                                    <i class="bi bi-sliders me-1"></i> @lang('settings.admin')
+                                </a>
+                            </div>
                         </li>
                     @endif
                 @endauth
@@ -85,8 +91,8 @@
                 @else
                     @if(auth()->user()->hasCurrentReservation())
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('reservation.edit') }}">
-                                <i class="me-1 bi bi-calendar-plus"></i> @lang('reservation.current')
+                            <a class="nav-link" href="{{ route('reservation.edit') }}" title="@lang('reservation.current')">
+                                <i class="me-1 bi bi-calendar-plus"></i> <span class="d-lg-none d-xl-inline">@lang('reservation.current')</span>
                             </a>
                         </li>
                     @endif

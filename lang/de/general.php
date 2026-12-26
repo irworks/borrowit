@@ -44,4 +44,5 @@ return [
     'date' => 'Datum',
     'reset' => 'Zurücksetzen',
     'time' => 'Uhrzeit',
+    'administration' => 'Verwaltung',
 ];
