@@ -49,4 +49,6 @@ return [
     'from-outside-opening-hours' => 'Die Abholung ist nur während der Öffnungszeiten möglich (:hours).',
     'to-adjusted' => 'Rückgaben sind nur während der Öffnungszeiten möglich (:hours). Das Buchungsende wurde deshalb auf den nächstmöglichen Zeitpunkt verschoben: :date.',
     'outside-opening-hours' => 'Abholung und Rückgabe müssen innerhalb der Öffnungszeiten liegen (:hours).',
+    'organisation-description' => 'Für welche Organisation wird diese Reservierung getätigt? Voreingestellt ist die Organisation aus deinem Profil.',
+    'organisation-required' => 'Für mindestens einen Gegenstand dieser Reservierung muss eine Organisation angegeben werden.',
 ];

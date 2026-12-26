@@ -39,6 +39,7 @@ Route::get('/reservation/done', [\App\Http\Controllers\ReservationController::cl
 Route::get('/reservation/itemStacks/availability', [\App\Http\Controllers\ReservationController::class, 'availability'])->name('reservation.availability');
 
 Route::post('/reservation', [\App\Http\Controllers\ReservationController::class, 'submit'])->name('reservation.submit');
+Route::patch('/reservation/organisation', [\App\Http\Controllers\ReservationController::class, 'updateOrganisation'])->name('reservation.organisation');
 Route::patch('/reservation/interval', [\App\Http\Controllers\ReservationController::class, 'update'])->name('reservation.update');
 Route::post('/reservation/add', [\App\Http\Controllers\ReservationController::class, 'add'])->name('reservation.add-itemstack');
 Route::patch('/reservation/itemStacks/{itemStack}', [\App\Http\Controllers\ReservationController::class, 'updateItem'])->name('reservation.itemStacks');

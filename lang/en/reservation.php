@@ -40,4 +40,6 @@ return [
     'from-outside-opening-hours' => 'Items can only be picked up during the opening hours (:hours).',
     'to-adjusted' => 'Items can only be returned during the opening hours (:hours). The end of the booking has therefore been moved to the next possible time: :date.',
     'outside-opening-hours' => 'Pick-up and return must be within the opening hours (:hours).',
+    'organisation-description' => 'Which organisation is this reservation for? The organisation from your profile is preselected.',
+    'organisation-required' => 'At least one item of this reservation requires an organisation.',
 ];

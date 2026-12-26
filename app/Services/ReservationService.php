@@ -79,6 +79,7 @@ class ReservationService
             ->firstOrCreate([], [
                 'from' => Carbon::now()->toDateTimeString(),
                 'to' => Carbon::now()->toDateTimeString(),
+                'organisation_id' => $user->organisation_id,
             ]);
     }
 
@@ -116,6 +117,20 @@ class ReservationService
         }
 
         return $reservation->update(['submitted_at' => Carbon::now()->toDateTimeString()]);
+    }
+
+    /**
+     * Whether any item of the reservation belongs to a category, which requires an organisation.
+     * @param Reservation $reservation
+     * @return bool
+     */
+    public function requiresOrganisation(Reservation $reservation): bool
+    {
+        return $reservation->reservationItemStacks()
+            ->join('item_stacks', 'reservation_item_stacks.item_stack_id', '=', 'item_stacks.id')
+            ->join('categories', 'item_stacks.category_id', '=', 'categories.id')
+            ->where('categories.is_organisation_required', '=', true)
+            ->exists();
     }
 
     /**

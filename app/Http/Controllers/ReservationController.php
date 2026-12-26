@@ -10,6 +10,9 @@ use App\Models\ItemStack;
 use App\Models\Reservation;
 use App\Models\ReservationItemStack;
 use App\Services\OpeningHoursService;
+use App\Services\OrganisationService;
+use App\Models\Organisation;
+use App\Http\Requests\UpdateReservationOrganisationRequest;
 use App\Services\ReservationService;
 use Carbon\Carbon;
 
@@ -36,6 +39,7 @@ class ReservationController extends AuthUserController
             'reservation' => $reservation,
             'items' => $items,
             'openingHours' => app(OpeningHoursService::class)->formatted(),
+            'organisations' => app(OrganisationService::class)->selectArray(true),
         ]);
     }
 
@@ -55,6 +59,7 @@ class ReservationController extends AuthUserController
             'reservation' => [
                 'from' => $reservation->from->format('Y-m-d\TH:i'),
                 'to' => $reservation->to->format('Y-m-d\TH:i'),
+                'organisation_id' => $reservation->organisation_id ?? 0,
             ]
         ]);
     }
@@ -102,6 +107,22 @@ class ReservationController extends AuthUserController
         ]);
     }
 
+    /**
+     * Set the organisation, for which the current reservation is made.
+     * @param UpdateReservationOrganisationRequest $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updateOrganisation(UpdateReservationOrganisationRequest $request)
+    {
+        $organisationId = (int) ($request->validated()['organisation_id'] ?? 0);
+        $reservation = $this->reservationService->currentReservationForUser($this->user());
+        $reservation->update([
+            'organisation_id' => $organisationId > 0 && Organisation::whereKey($organisationId)->exists() ? $organisationId : null,
+        ]);
+
+        return response()->json(['organisation_id' => $reservation->organisation_id]);
+    }
+
     public function updateItem(UpdateReservationItemRequest $request, ReservationItemStack $itemStack)
     {
         abort_if($itemStack->reservation->user_id !== $this->user()->id, 403);
@@ -136,9 +157,21 @@ class ReservationController extends AuthUserController
      * Submit the current reservation.
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function submit(OpeningHoursService $openingHoursService)
+    public function submit(UpdateReservationOrganisationRequest $request, OpeningHoursService $openingHoursService)
     {
         $reservation = $this->reservationService->currentReservationForUser($this->user());
+
+        if ($request->has('organisation_id')) {
+            $organisationId = (int) $request->validated()['organisation_id'];
+            $reservation->update([
+                'organisation_id' => $organisationId > 0 && Organisation::whereKey($organisationId)->exists() ? $organisationId : null,
+            ]);
+        }
+
+        if ($reservation->organisation_id === null && $this->reservationService->requiresOrganisation($reservation)) {
+            return back()->withErrors([__('reservation.organisation-required')]);
+        }
+
         if (!$openingHoursService->isOpenAt($reservation->from) || !$openingHoursService->isOpenAt($reservation->to)) {
             return back()->withErrors([__('reservation.outside-opening-hours', ['hours' => $openingHoursService->formattedString()])]);
         }

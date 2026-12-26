@@ -48,6 +48,16 @@
                             <i class="bi bi-info-circle"></i> @{{ notice }}
                         </div>
                     </div>
+
+                    <div class="mt-2">
+                        <label for="organisation_id" class="form-label"><i class="bi bi-people"></i> @lang('reservation.organisation')</label>
+                        <select class="form-select" id="organisation_id" name="organisation_id" v-model="organisationId" @change="updateOrganisation">
+                            @foreach($organisations as $id => $organisation)
+                                <option value="{{ $id }}">{{ $organisation }}</option>
+                            @endforeach
+                        </select>
+                        <div class="form-text">@lang('reservation.organisation-description')</div>
+                    </div>
                 </div>
 
                 <div class="col-0 col-md-1"></div>
