@@ -79,9 +79,10 @@ Opening hours, the e-mail address for reservation requests, allowed registration
 
    The MySQL container uses `DB_PASSWORD` for both the application user and the root user.
 
-3. Build the images and start the containers. `UID`/`GID` set the owner of files written to the mounted `uploads` folder; use the IDs of the host user that owns the project folder:
+3. Create the folders for uploaded files, build the images and start the containers. `UID`/`GID` set the user the containers run as; use the IDs of the host user that owns the folders, so the containers can write to them:
 
    ```bash
+   mkdir -p uploads storage-app
    UID=$(id -u) GID=$(id -g) docker compose build
    docker compose up -d
    ```
@@ -114,20 +115,11 @@ Run artisan commands as the `laravel` user (`-u laravel`), so that cached and ge
 |---|---|
 | Database | Docker volume `mysql` |
 | Item images | `./uploads` on the host (mounted into both containers) |
-| Custom QR code logo | `storage/app` inside the backend container |
+| Custom QR code logo | `./storage-app` on the host (mounted to `storage/app` in the backend container) |
 
-The custom QR code logo is stored in the backend container only. To keep it when the container is recreated, mount `storage/app` as a volume in `docker-compose.yml`:
+Back up the `mysql` volume (e.g. with `docker compose exec mysql mysqldump ...`) and the `uploads` and `storage-app` folders.
 
-```yaml
-  backend:
-    volumes:
-      - ./uploads:/app/public/uploads
-      - ./storage-app:/app/storage/app
-```
-
-Create the folder with the same owner as `uploads` (`mkdir storage-app`) before starting the container. Otherwise, upload the logo again after each update.
-
-Back up the `mysql` volume (e.g. with `docker compose exec mysql mysqldump ...`), the `uploads` folder and, if mounted, `storage-app`.
+Secrets are never part of the images: `.dockerignore` excludes `.env`, and the backend container receives its configuration via `env_file` at runtime.
 
 #### Updating
 
