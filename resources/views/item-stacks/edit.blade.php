@@ -79,23 +79,27 @@
         <hr>
 
         <div>
-            <h4 class="p-3">@lang('item-stack.items')</h4>
-            <table class="table align-middle">
-                <thead class="table-dark text-uppercase">
-                <th>#</th>
-                <th>@lang('item.name')</th>
-                <th>@lang('item.is-intact')</th>
-                <th>@lang('general.created-at')</th>
-                <th>@lang('general.action')</th>
-                </thead>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3">
+                <h4 class="m-0">@lang('item-stack.items')</h4>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-dark text-uppercase">
+                    <th style="width: 3rem">#</th>
+                    <th>@lang('item.name')</th>
+                    <th style="width: 1%">@lang('item.is-intact')</th>
+                    <th class="d-none d-lg-table-cell" style="width: 1%">@lang('general.created-at')</th>
+                    <th style="width: 1%">@lang('general.action')</th>
+                    </thead>
 
-                <tbody>
-                <x-item.form :item-stack="$itemStack"></x-item.form>
-                @foreach($itemStack->items as $item)
-                    <x-item.form :item="$item" :item-stack="$itemStack"></x-item.form>
-                @endforeach
-                </tbody>
-            </table>
+                    <tbody>
+                    <x-item.form :item-stack="$itemStack"></x-item.form>
+                    @foreach($itemStack->items as $item)
+                        <x-item.form :item="$item" :item-stack="$itemStack"></x-item.form>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
 
             @if($itemStack->items()->count() <= 0)
                 <p class="p-3 text-center text-muted">@lang('item-stack.no-items')</p>

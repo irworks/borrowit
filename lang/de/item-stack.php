@@ -20,7 +20,7 @@ return [
     'category' => 'Kategorie',
     'quantity' => 'Anzahl der Exemplare',
     'is-set' => 'Nur im Set buchbar',
-    'edit' => 'Gegenstandskategorie bearbeiten',
+    'edit' => 'Inventar bearbeiten',
     'description' => 'Beschreibung',
     'save' => 'Speichern',
     'items' => 'Gegenstände',
