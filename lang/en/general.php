@@ -43,4 +43,5 @@ return [
     'status' => 'Status',
     'date' => 'Date',
     'reset' => 'Reset',
+    'time' => 'Time',
 ];

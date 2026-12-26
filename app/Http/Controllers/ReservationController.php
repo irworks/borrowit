@@ -40,6 +40,15 @@ class ReservationController extends AuthUserController
             'reservation' => $reservation,
             'items' => $items,
             'openingHours' => app(OpeningHoursService::class)->formatted(),
+            'reservationConfig' => [
+                'configured' => app(OpeningHoursService::class)->isConfigured(),
+                'hours' => app(OpeningHoursService::class)->hours(),
+                'weekdays' => collect(range(1, 7))->mapWithKeys(fn ($day) => [$day => __('settings.weekday-short-' . $day)]),
+                'slotMinutes' => 15,
+                'messages' => [
+                    'toClosed' => __('reservation.to-closed-day'),
+                ],
+            ],
             'organisations' => app(OrganisationService::class)->selectArrayWithLockState(true),
         ]);
     }
@@ -79,6 +88,13 @@ class ReservationController extends AuthUserController
         $data = $request->validated();
         $from = Carbon::createFromFormat('Y-m-d\TH:i', $data['from'])->startOfMinute();
         $to = Carbon::createFromFormat('Y-m-d\TH:i', $data['to'])->startOfMinute();
+
+        if ($from->lessThan(Carbon::now()->startOfMinute())) {
+            return response()->json([
+                'message' => __('reservation.from-in-past'),
+                'errors' => ['from' => [__('reservation.from-in-past')]],
+            ], 422);
+        }
 
         if (!$openingHoursService->isOpenAt($from)) {
             return response()->json([

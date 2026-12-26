@@ -66,4 +66,9 @@ return [
     'list-description' => 'Alle abgeschickten Reservierungen. Offene Reservierungen können hier gescannt und ausgegeben oder abgelehnt werden.',
     'would-be-available' => 'wären im gewählten Zeitraum verfügbar',
     'failed' => 'Die Reservierung konnte nicht abgeschickt werden. Bitte prüfe die Verfügbarkeit der Gegenstände und den gewählten Zeitraum.',
+    'opened' => 'geöffnet',
+    'from-in-past' => 'Der Buchungsbeginn darf nicht in der Vergangenheit liegen.',
+    'from-closed' => 'An diesem Tag ist geschlossen, eine Abholung ist nicht möglich.',
+    'jump-to-next-open-day' => 'Zum nächsten Öffnungstag:',
+    'to-closed-day' => 'Am :closed ist geschlossen, Rückgaben sind nur während der Öffnungszeiten möglich. Das Buchungsende wurde deshalb auf den nächsten Öffnungstag verschoben: :date.',
 ];

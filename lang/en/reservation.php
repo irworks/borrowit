@@ -65,4 +65,9 @@ return [
     'retract' => 'Retract reservation',
     'retracted' => 'The reservation has been deleted successfully.',
     'retract-description' => 'If the reservation is retracted, it will be deleted permanently. If a change is necessary, a new reservation has to be created.',
+    'opened' => 'open',
+    'from-in-past' => 'The beginning of the booking must not be in the past.',
+    'from-closed' => 'Closed on this day, a pick-up is not possible.',
+    'jump-to-next-open-day' => 'Go to the next opening day:',
+    'to-closed-day' => 'Closed on :closed, returns are only possible during the opening hours. The end of the booking has therefore been moved to the next opening day: :date.',
 ];

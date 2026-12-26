@@ -55,6 +55,7 @@ class OpeningHoursTest extends TestCase
 
     public function testReservationIntervalUpdate()
     {
+        Carbon::setTestNow('2026-12-27 12:00');
         $user = User::factory()->create();
 
         $this->actingAs($user)->patchJson('/reservation/interval', [
@@ -68,5 +69,13 @@ class OpeningHoursTest extends TestCase
             'from' => '2026-12-28T08:00',
             'to' => '2026-12-28T12:00',
         ])->assertStatus(422)->assertJsonValidationErrors('from');
+
+        // beginning in the past
+        $this->actingAs($user)->patchJson('/reservation/interval', [
+            'from' => '2026-12-22T11:00',
+            'to' => '2026-12-28T12:00',
+        ])->assertStatus(422)->assertJsonValidationErrors('from');
+
+        Carbon::setTestNow();
     }
 }
