@@ -51,6 +51,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Reservation::class);
     }
 
+    public function organisation(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Organisation::class);
+    }
+
     public function hasCurrentReservation(): bool
     {
         return $this->reservations()
@@ -76,6 +81,14 @@ class User extends Authenticatable implements MustVerifyEmail
 
         $query->when($filters['role'] ?? null, function (Builder $query, $value) {
             $query->where('role', '=', $value);
+        });
+
+        $query->when($filters['organisation'] ?? null, function (Builder $query, $value) {
+            if ($value === 'none') {
+                $query->whereNull('organisation_id');
+            } else {
+                $query->where('organisation_id', '=', (int) $value);
+            }
         });
 
         $query->when($filters['active'] ?? null, function (Builder $query, $value) {

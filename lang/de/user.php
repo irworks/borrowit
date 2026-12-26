@@ -18,6 +18,7 @@ return [
     'email' => 'E-Mail Adresse',
     'phone' => 'Handynummer',
     'organisation' => 'Organisation',
+    'organisation-placeholder' => 'Bitte Organisation auswählen',
     'new-password' => 'Neues Passwort',
     'new-password-confirmation' => 'Neues Passwort wiederholen',
     'new-password-description' => 'Bitte füllen Sie die folgenden Felder aus, falls Sie Ihr Passwort ändern möchten.',

@@ -1,4 +1,4 @@
-@props(['user' => null, 'roles' => []])
+@props(['user' => null, 'roles' => [], 'organisations' => []])
 <tr @if(!$user?->active) class="table-active" @endif>
     <td>
         {{ $user->id ?? '' }}
@@ -26,6 +26,14 @@
         <label class="visually-hidden" for="phone">@lang('user.phone')</label>
         <input class="form-control" type="text" id="phone" name="phone" form="user-{{ $user->id ?? 0 }}"
                value="{{ $user->phone ?? '' }}" placeholder="@lang('user.phone')" required>
+    </td>
+    <td>
+        <select class="form-select" aria-label="@lang('user.organisation')" name="organisation_id" form="user-{{ $user->id ?? 0 }}">
+            <option value="0" @if(empty($user?->organisation_id)) selected @endif>@lang('general.none')</option>
+            @foreach($organisations as $id => $organisation)
+                <option value="{{ $id }}" @if($id == $user?->organisation_id) selected @endif>{{ $organisation }}</option>
+            @endforeach
+        </select>
     </td>
     <td>
         <select class="form-select" aria-label="@lang('user.role')" name="role" form="user-{{ $user->id ?? 0 }}">

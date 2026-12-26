@@ -89,6 +89,29 @@
                 </div>
             </div>
 
+            @if(!empty($organisations))
+                <div class="row mb-3">
+                    <label for="organisation_id"
+                           class="col-md-4 col-form-label text-md-end">{{ __('user.organisation') }}</label>
+
+                    <div class="col-md-6">
+                        <select id="organisation_id" name="organisation_id"
+                                class="form-select @error('organisation_id') is-invalid @enderror" required>
+                            <option value="" disabled @if(!old('organisation_id')) selected @endif>-- {{ __('user.organisation-placeholder') }} --</option>
+                            @foreach($organisations as $id => $organisation)
+                                <option value="{{ $id }}" @if(old('organisation_id') == $id) selected @endif>{{ $organisation }}</option>
+                            @endforeach
+                        </select>
+
+                        @error('organisation_id')
+                        <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                        @enderror
+                    </div>
+                </div>
+            @endif
+
             <div class="row mb-0">
                 <div class="col-md-8 offset-md-4">
                     <button type="submit" class="btn btn-primary">

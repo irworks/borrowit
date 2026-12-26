@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserRequest;
+use App\Models\Organisation;
 use App\Models\User;
 use App\Models\UserRole;
+use App\Services\OrganisationService;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(OrganisationService $organisationService)
     {
         $this->authorize('viewAny', User::class);
         $roles = [
@@ -19,8 +21,12 @@ class UserController extends Controller
         ];
 
         return view('users.index', [
-            'users' => User::whereNotNull('id')->filter(\Request::only(['name', 'email', 'phone', 'role', 'active']))->get(),
-            'roles' => $roles
+            'users' => User::whereNotNull('id')
+                ->with('organisation')
+                ->filter(\Request::only(['name', 'email', 'phone', 'organisation', 'role', 'active']))
+                ->get(),
+            'roles' => $roles,
+            'organisations' => $organisationService->selectArray(false),
         ]);
     }
 
@@ -30,6 +36,12 @@ class UserController extends Controller
         $data = $request->validated();
 
         $user->update($data);
+
+        if ($request->has('organisation_id')) {
+            $organisationId = (int) $data['organisation_id'];
+            $user->organisation_id = Organisation::whereKey($organisationId)->exists() ? $organisationId : null;
+            $user->save();
+        }
 
         // check for attributes which should only be changed by an admin
         if (isset($data['role']) && auth()->user()->role >= UserRole::Admin->value) {

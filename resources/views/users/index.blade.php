@@ -26,6 +26,16 @@
                 <input class="form-control primary-lighter" type="text" id="phone" name="phone" form="search" value="{{ request('phone') }}" placeholder="@lang('user.phone-placeholder')">
             </th>
             <th>
+                <label for="organisation">@lang('user.organisation')</label>
+                <select class="form-select primary-lighter" aria-label="@lang('user.organisation')" id="organisation" name="organisation" form="search">
+                    <option value="">-- @lang('auth.roles-all') --</option>
+                    <option value="none" @if(request('organisation') === 'none') selected @endif>@lang('general.none')</option>
+                    @foreach($organisations as $id => $organisation)
+                        <option value="{{ $id }}" @if(request('organisation') == $id) selected @endif>{{ $organisation }}</option>
+                    @endforeach
+                </select>
+            </th>
+            <th>
                 <label for="role">@lang('user.role')</label>
                 <select class="form-select primary-lighter" aria-label="@lang('user.role')" name="role" form="search">
                     <option value="">-- @lang('auth.roles-all') --</option>
@@ -56,7 +66,7 @@
 
         <tbody>
             @foreach($users as $user)
-                <x-user.form :user="$user" :roles="$roles"></x-user.form>
+                <x-user.form :user="$user" :roles="$roles" :organisations="$organisations"></x-user.form>
             @endforeach
         </tbody>
     </table>
