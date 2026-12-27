@@ -103,6 +103,7 @@
                         <div class="col-6">
                             <label for="closed-from" class="form-label small mb-1">@lang('settings.closed-from')</label>
                             <input type="date" class="form-control form-control-sm @error('starts_on') is-invalid @enderror" id="closed-from" name="starts_on"
+                                   min="{{ date('Y-m-d') }}" onchange="document.getElementById('closed-until').min = this.value"
                                    value="{{ old('starts_on') }}" required>
                         </div>
                         <div class="col-6">
