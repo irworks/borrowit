@@ -118,8 +118,9 @@ class OpeningHoursController extends Controller
         $this->authorizeAdmin();
         $data = $request->validated();
 
-        ClosedDay::create([
-            'starts_on' => $data['starts_on'],
+        ClosedDay::updateOrCreate([
+            'starts_on' => $data['starts_on']
+        ],[
             'ends_on' => $data['ends_on'] ?? $data['starts_on'],
             'reason' => $data['reason'] ?? null,
         ]);
